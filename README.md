@@ -1,38 +1,29 @@
-# Reliability checks that can be rerun
+# Agent workflow and data validation
 
-Python work samples covering idempotent retry, numerical grading and audio delivery validation. Each pairs an explicit contract with runnable synthetic inputs and checks through its public interface.
+Executable Python work samples for approval-bound actions, ambiguous commit outcomes and strict data contracts. Each includes a specification, synthetic inputs, observed traces and checks through the public interface.
 
 | Example | What it demonstrates | Start here |
 | --- | --- | --- |
 | [Retry replay](retry-replay/) | A write succeeds, but its acknowledgment is lost. Retrying with the same key confirms the result without a second write. | [Contract](retry-replay/SPEC.md), [observed traces](retry-replay/REPORT.md) |
+| [Durable retry](durable-retry/) | Concurrent processes and commit/acknowledgment crashes share one SQLite effect and receipt. | [Contract](durable-retry/SPEC.md), [process tests](durable-retry/test_gateway.py) |
 | [Numerical validation](numerical-validation/) | Two component values are swapped while their total stays correct. Checking only the total accepts the wrong answer. | [English guide](numerical-validation/README.md), [grader](numerical-validation/grader.py) |
 | [Audio delivery](audio-delivery/) | WAV metadata looks correct while the underlying bytes, encoding or declared duration disagree. | [Guide](audio-delivery/README.md), [contract](audio-delivery/SPEC.md) |
 
+## Engineering focus
+
+- **Validate before acting.** A complete proposal is checked before any write, including proposals with a valid prefix followed by an invalid action. Approval, record identity and payload stay bound through retry.
+- **Distinguish failure outcomes.** The replay separates failure before commit from a lost acknowledgment after commit. The trace records when a retry confirms the existing write and when the final state needs a decision.
+- **Check the underlying data.** Numerical grading verifies individual components even when an incorrect answer preserves the total. Audio validation compares the delivery manifest with encoded WAV bytes, paths and duration.
+
 ## Run
 
-Python 3.10 or later; standard library only. The audio tests use temporary files and symbolic links and were run on macOS.
-
-Run the complete set from the repository root:
+Python 3.10 or later; standard library only. Tests use temporary files, symbolic links and local child processes.
 
 ```sh
 python3 -B run_all_checks.py
 ```
 
-Or inspect the examples individually:
-
-```sh
-cd retry-replay
-python3 -B run_sample.py fixtures
-python3 -B -m unittest -v
-cd ..
-python3 -B checks/test_replay_invariants.py -v
-cd numerical-validation
-python3 -B run_checks.py
-python3 -B test_boundaries.py -v
-cd ../audio-delivery
-python3 -B test_validator.py --validator validate_delivery.py
-python3 -B validate_delivery.py sample/delivery.json --json
-```
+The individual guides provide focused commands for each experiment. The durable extension was created on 27 November 2026 and exercises a real SQLite transaction across process exits and concurrent requests.
 
 The [verification record](VERIFICATION.md) gives the current results and the additional fault-injection checks, verified with Python 3.12.14 and 3.15.0.
 

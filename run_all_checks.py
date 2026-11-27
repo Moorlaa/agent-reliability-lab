@@ -23,6 +23,7 @@ CHECKS = (
     ("invalid numerical candidate rejected", "numerical-validation", ("grader.py", "example_invalid.json"), 1),
     ("audio contract suite", "audio-delivery", ("test_validator.py", "--validator", "validate_delivery.py"), 0),
     ("audio sample delivery", "audio-delivery", ("validate_delivery.py", "sample/delivery.json", "--json"), 0),
+    ("durable retry process tests", "durable-retry", ("-m", "unittest", "-v"), 0),
 )
 
 

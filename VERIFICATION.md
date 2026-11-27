@@ -10,6 +10,7 @@ Verified locally on macOS on 2026-11-27. Results below describe the included syn
 | Numerical validation | 166 valid variants accepted; 24 seeded defects rejected | 166 valid variants accepted; 24 seeded defects rejected |
 | Numerical boundary methods | 4 / 4 methods passed | 4 / 4 methods passed |
 | Audio delivery unittest methods | 30 / 30 methods passed | 30 / 30 methods passed |
+| Durable retry process methods | 16 / 16 methods passed | 16 / 16 methods passed |
 
 ## Additional replay checks
 
@@ -22,4 +23,10 @@ The four new methods in [checks/test_replay_invariants.py](checks/test_replay_in
 
 The first three enumerations check 1,178 bounded replay inputs. The replay uses a serial in-memory gateway, fixed approval and scripted faults. Numerical checks vary one synthetic task; their generator and grader share reference values. Audio checks compare delivery metadata with ordinary integer PCM WAV bytes.
 
-The new checks were created with AI assistance during the 2026-11-27 review, after inspecting the specification and implementation. Historical records in each example identify their original release; the table above records this copy. The root `run_all_checks.py` command runs all sample suites, the invariant matrix and both numerical candidate exit checks. The GitHub workflow runs that command on Python 3.12 and 3.13.
+The new checks were created with AI assistance during the 2026-11-27 review, after inspecting the specification and implementation. Historical records in each example identify their original release; the table above records this copy. The root `run_all_checks.py` command runs all ten check groups: sample suites, the invariant matrix, both numerical candidate exit checks and the durable process suite. The GitHub workflow runs that command on Python 3.12 and 3.13.
+
+## Durable process proof
+
+The [new durable extension](durable-retry/) uses a SQLite transaction for the effect and its journal receipt. Five spawned processes each submitted the same action three times: one response committed and fourteen returned the existing receipt, with one durable effect and one journal row. Tests also ended child processes before commit and immediately after commit, then reopened the database and checked rollback or retry reconciliation.
+
+This proof was created on 27 November 2026 with synthetic inputs and AI assistance. The durable effect is the database row. [Process contract](durable-retry/SPEC.md).

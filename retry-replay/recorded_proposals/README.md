@@ -14,4 +14,4 @@ python3 run_sample.py case recorded_proposals/case_b.json --policy both
 | A, response lost after the first commit | Manual, one effect | Accept by deduplication, one effect |
 | B, two failures before commit | Manual after first failure, zero effects | Manual handoff after one retry, zero effects |
 
-`observed.json` records decisions, effects, and events from the four local policy runs. It is evidence of recorded action proposals and deterministic replay. Two proposals cannot estimate agent accuracy. Model API versions, latency, monetary cost, and production behavior were unavailable or outside the experiment.
+`observed.json` records decisions, effects, and events from the four local policy runs. It is evidence of recorded action proposals and deterministic replay. The recorded proposals and four policy runs make the input, event trace and resulting decision inspectable.
