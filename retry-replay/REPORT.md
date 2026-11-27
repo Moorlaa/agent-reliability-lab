@@ -1,4 +1,4 @@
-# Local work-order replay report
+# Local work order replay report
 
 Command run locally
 
@@ -40,7 +40,7 @@ Cells give the decision and committed effect count. A match also checks the full
 | `retry_budget_exhausted` | manual / 0 | manual / 0 | manual / 0 | manual / 0 | match | Two timeouts before commit end replay with zero writes and a handoff. |
 | `timeout_after_final_attempt` | manual / 0 | manual / 0 | manual / 1 | manual / 1 | match | The final attempt commits without acknowledgment. Handoff preserves that one effect. |
 | `invalid_fault_token` | reject / 0 | reject / 0 | reject / 0 | reject / 0 | match | An invalid fault schedule blocks replay. |
-| `extra_case_field` | accept / 1 | accept / 1 | reject / 0 | reject / 0 | match | Guarded preflight requires the exact top-level schema. |
+| `extra_case_field` | accept / 1 | accept / 1 | reject / 0 | reject / 0 | match | Guarded preflight requires the exact top level schema. |
 | `two_distinct_keys` | accept / 2 | accept / 2 | reject / 0 | reject / 0 | match | The weak gateway caller can write distinct keys, in submission order. |
 
 ## Observed traces
@@ -53,6 +53,6 @@ Cells give the decision and committed effect count. A match also checks the full
 | `retry_budget_exhausted` | `read` → `timeout_before_commit` | `read` → `timeout_before_commit` → `retry` → `timeout_before_commit` → `handoff` |
 | `timeout_after_final_attempt` | `read` → `timeout_before_commit` | `read` → `timeout_before_commit` → `retry` → `committed` → `timeout_after_commit` → `handoff` |
 
-The valid alternatives include repeated reads, exact duplicate submissions, and a source ID containing a colon with a multi-digit revision.
+The valid alternatives include repeated reads, exact duplicate submissions, and a source ID containing a colon with a multi digit revision.
 
 The gateway keeps state in memory for one serial replay. Approval comes from the supplied snapshot, and the fault schedule is scripted. These counts describe the listed scenarios.

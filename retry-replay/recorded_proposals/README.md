@@ -1,6 +1,6 @@
 # Recorded proposals
 
-Two separate Codex agent contexts received only the work-order task, its permitted action interface, and one synthetic record each. They returned the action arrays now held in the two case files. The same unmodified proposal was replayed once under each policy. Runtime fault delivery was scripted locally.
+Two separate Codex agent contexts received only the work order task, its permitted action interface, and one synthetic record each. They returned the action arrays now held in the two case files. The same unmodified proposal was replayed once under each policy. Runtime fault delivery was scripted locally.
 
 From the replay sample root:
 

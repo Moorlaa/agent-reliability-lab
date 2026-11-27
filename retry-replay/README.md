@@ -1,6 +1,6 @@
-# Approval-gated workflow replay
+# Approval gated workflow replay
 
-This Python sample replays synthetic work-order proposals against an in-memory gateway. The baseline submits any usable request and stops on the first timeout. The guarded policy checks the full proposal for approval, valid action syntax, a preceding read, and exact binding to the source record. It allows one retry per submit.
+This Python sample replays synthetic work order proposals against an in memory gateway. The baseline submits any usable request and stops on the first timeout. The guarded policy checks the full proposal for approval, valid action syntax, a preceding read, and exact binding to the source record. It allows one retry per submit.
 
 ## Run locally
 

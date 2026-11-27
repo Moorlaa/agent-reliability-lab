@@ -8,7 +8,7 @@ Return JSON with `energies` (a list) and `total` (an object). Each `energies`
 entry contains exactly `device`, `value` and `unit`; `total` contains exactly
 `value` and `unit`. Include each device exactly once. Row order is unrestricted.
 Allowed units are `Wh`, `kWh` and `J`. Each `value` is a finite, nonnegative JSON
-number; booleans and numeric strings are invalid. One optional top-level `note`
+number; booleans and numeric strings are invalid. One optional top level `note`
 string is permitted and is unscored. Other keys and duplicate JSON object keys
 are invalid.
 

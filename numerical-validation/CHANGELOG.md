@@ -1,4 +1,4 @@
-# Portfolio edition — 27 November 2026
+# Portfolio edition: 27 November 2026
 
 This edition preserves decimal input quantities through exact comparisons and unit conversion. Its contract checks individual component values and the submitted total.
 

@@ -23,11 +23,11 @@ python3 validate_delivery.py regenerated_sample/delivery.json
 
 All 30 current test methods passed on Python 3.12.14 and 3.15.0. The suite covers supported PCM widths, valid record orderings, inclusive duration tolerance, contradictory metadata, duplicate identifiers, malformed JSON, truncated audio, RIFF boundaries and contained paths. Duration comparisons use exact rational arithmetic. The supported encoding is ordinary integer PCM with format tag 1, as defined in [SPEC.md](SPEC.md).
 
-- [Specification](SPEC.md): accepted inputs and required checks.
-- [Tests](test_validator.py): byte-constructed WAV fixtures and public CLI checks.
-- [Verification record](../VERIFICATION.md): current results and test scope.
-- [Change log](CHANGELOG.md): technical changes between releases.
+1. [Specification](SPEC.md): accepted inputs and required checks.
+2. [Tests](test_validator.py): byte constructed WAV fixtures and public CLI checks.
+3. [Verification record](../VERIFICATION.md): current results and test scope.
+4. [Change log](CHANGELOG.md): technical changes between releases.
 
 ## Provenance
 
-Created in October 2026 for Matteo Orlandin's portfolio with AI assistance and entirely synthetic audio and metadata. Specification, implementation and test preparation used separate AI-agent contexts. This is a portfolio exercise; Matteo's professional evaluation work is documented separately.
+Created in October 2026 for Matteo Orlandin's portfolio with AI assistance and entirely synthetic audio and metadata. Specification, implementation and test preparation used separate AI agent contexts. This is a portfolio exercise; Matteo's professional evaluation work is documented separately.
