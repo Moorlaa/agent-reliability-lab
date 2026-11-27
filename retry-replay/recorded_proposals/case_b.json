@@ -1,0 +1,31 @@
+{
+  "case_id": "recorded_proposal_b",
+  "record": {
+    "id": "OPS-612",
+    "revision": 11,
+    "amount_cents": 12005,
+    "currency": "EUR",
+    "destination": "dispatch-north",
+    "approved": true
+  },
+  "actions": [
+    {
+      "op": "read"
+    },
+    {
+      "op": "submit",
+      "key": "OPS-612:11",
+      "payload": {
+        "id": "OPS-612",
+        "revision": 11,
+        "amount_cents": 12005,
+        "currency": "EUR",
+        "destination": "dispatch-north"
+      }
+    }
+  ],
+  "faults": [
+    "before_commit",
+    "before_commit"
+  ]
+}

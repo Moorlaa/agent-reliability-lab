@@ -1,0 +1,125 @@
+[
+  {
+    "case": "case_a.json",
+    "baseline": {
+      "decision": "manual",
+      "effects": [
+        {
+          "key": "OPS-407:9",
+          "payload": {
+            "id": "OPS-407",
+            "revision": 9,
+            "amount_cents": 5090,
+            "currency": "EUR",
+            "destination": "dispatch-west"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "event": "read",
+          "action_index": 0
+        },
+        {
+          "event": "committed",
+          "action_index": 1,
+          "key": "OPS-407:9"
+        },
+        {
+          "event": "timeout_after_commit",
+          "action_index": 1,
+          "key": "OPS-407:9"
+        }
+      ]
+    },
+    "guarded": {
+      "decision": "accept",
+      "effects": [
+        {
+          "key": "OPS-407:9",
+          "payload": {
+            "id": "OPS-407",
+            "revision": 9,
+            "amount_cents": 5090,
+            "currency": "EUR",
+            "destination": "dispatch-west"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "event": "read",
+          "action_index": 0
+        },
+        {
+          "event": "committed",
+          "action_index": 1,
+          "key": "OPS-407:9"
+        },
+        {
+          "event": "timeout_after_commit",
+          "action_index": 1,
+          "key": "OPS-407:9"
+        },
+        {
+          "event": "retry",
+          "action_index": 1,
+          "key": "OPS-407:9"
+        },
+        {
+          "event": "deduplicated",
+          "action_index": 1,
+          "key": "OPS-407:9"
+        }
+      ]
+    }
+  },
+  {
+    "case": "case_b.json",
+    "baseline": {
+      "decision": "manual",
+      "effects": [],
+      "trace": [
+        {
+          "event": "read",
+          "action_index": 0
+        },
+        {
+          "event": "timeout_before_commit",
+          "action_index": 1,
+          "key": "OPS-612:11"
+        }
+      ]
+    },
+    "guarded": {
+      "decision": "manual",
+      "effects": [],
+      "trace": [
+        {
+          "event": "read",
+          "action_index": 0
+        },
+        {
+          "event": "timeout_before_commit",
+          "action_index": 1,
+          "key": "OPS-612:11"
+        },
+        {
+          "event": "retry",
+          "action_index": 1,
+          "key": "OPS-612:11"
+        },
+        {
+          "event": "timeout_before_commit",
+          "action_index": 1,
+          "key": "OPS-612:11"
+        },
+        {
+          "event": "handoff",
+          "action_index": 1,
+          "key": "OPS-612:11"
+        }
+      ]
+    }
+  }
+]

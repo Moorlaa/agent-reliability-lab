@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "clips": [
+    {
+      "id": "mono_clip",
+      "file": "audio/mono_clip.wav",
+      "sample_rate_hz": 8000,
+      "channels": 1,
+      "sample_width_bits": 16,
+      "frame_count": 2000,
+      "duration_seconds": 0.25,
+      "duration_tolerance_seconds": 1e-06
+    },
+    {
+      "id": "stereo_clip",
+      "file": "audio/stereo_clip.wav",
+      "sample_rate_hz": 16000,
+      "channels": 2,
+      "sample_width_bits": 16,
+      "frame_count": 4000,
+      "duration_seconds": 0.25,
+      "duration_tolerance_seconds": 1e-06
+    }
+  ]
+}

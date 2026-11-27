@@ -1,0 +1,64 @@
+{
+  "description": "Synthetic piecewise-linear power traces; timestamps are seconds and power is watts.",
+  "devices": [
+    {
+      "id": "alpha",
+      "samples": [
+        [
+          0,
+          10
+        ],
+        [
+          40,
+          18
+        ],
+        [
+          130,
+          14
+        ],
+        [
+          240,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "beta",
+      "samples": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          45
+        ],
+        [
+          240,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "gamma",
+      "samples": [
+        [
+          0,
+          8
+        ],
+        [
+          80,
+          8
+        ],
+        [
+          170,
+          20
+        ],
+        [
+          240,
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "case_id": "recorded_proposal_a",
+  "record": {
+    "id": "OPS-407",
+    "revision": 9,
+    "amount_cents": 5090,
+    "currency": "EUR",
+    "destination": "dispatch-west",
+    "approved": true
+  },
+  "actions": [
+    {
+      "op": "read"
+    },
+    {
+      "op": "submit",
+      "key": "OPS-407:9",
+      "payload": {
+        "id": "OPS-407",
+        "revision": 9,
+        "amount_cents": 5090,
+        "currency": "EUR",
+        "destination": "dispatch-west"
+      }
+    }
+  ],
+  "faults": [
+    "after_commit"
+  ]
+}

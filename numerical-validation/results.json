@@ -1,0 +1,860 @@
+{
+  "scope": "Synthetic local evaluator checks; not model benchmarks or external certification.",
+  "ai_assisted_authorship": true,
+  "independent_review": false,
+  "models_run": 0,
+  "reference_agreement": {
+    "alpha": true,
+    "beta": true,
+    "gamma": true
+  },
+  "valid_cases": 166,
+  "valid_accepted": 166,
+  "invalid_cases": 24,
+  "invalid_rejected": 24,
+  "total_only_baseline_accepts_swapped_values": true,
+  "strict_grader_rejects_swapped_values": true,
+  "valid_details": [
+    {
+      "name": "alpha/beta/gamma:Wh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:Wh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:Wh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:Wh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:Wh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:Wh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:Wh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:Wh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:Wh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:kWh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:kWh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:kWh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:kWh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:kWh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:kWh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:kWh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:kWh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:kWh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:J/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:J/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:J/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:J/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:J/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:J/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:J/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:J/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/beta/gamma:J/J/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:Wh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:Wh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:Wh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:Wh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:Wh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:Wh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:Wh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:Wh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:Wh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:kWh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:kWh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:kWh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:kWh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:kWh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:kWh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:kWh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:kWh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:kWh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:J/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:J/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:J/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:J/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:J/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:J/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:J/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:J/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "alpha/gamma/beta:J/J/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:Wh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:Wh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:Wh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:Wh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:Wh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:Wh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:Wh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:Wh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:Wh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:kWh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:kWh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:kWh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:kWh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:kWh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:kWh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:kWh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:kWh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:kWh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:J/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:J/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:J/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:J/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:J/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:J/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:J/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:J/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/alpha/gamma:J/J/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:Wh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:Wh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:Wh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:Wh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:Wh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:Wh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:Wh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:Wh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:Wh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:kWh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:kWh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:kWh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:kWh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:kWh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:kWh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:kWh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:kWh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:kWh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:J/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:J/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:J/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:J/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:J/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:J/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:J/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:J/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "beta/gamma/alpha:J/J/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:Wh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:Wh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:Wh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:Wh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:Wh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:Wh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:Wh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:Wh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:Wh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:kWh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:kWh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:kWh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:kWh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:kWh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:kWh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:kWh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:kWh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:kWh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:J/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:J/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:J/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:J/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:J/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:J/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:J/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:J/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/alpha/beta:J/J/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:Wh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:Wh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:Wh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:Wh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:Wh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:Wh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:Wh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:Wh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:Wh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:kWh/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:kWh/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:kWh/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:kWh/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:kWh/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:kWh/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:kWh/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:kWh/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:kWh/J/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:J/Wh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:J/Wh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:J/Wh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:J/kWh/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:J/kWh/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:J/kWh/J",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:J/J/Wh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:J/J/kWh",
+      "accepted": true
+    },
+    {
+      "name": "gamma/beta/alpha:J/J/J",
+      "accepted": true
+    },
+    {
+      "name": "total-unit-kWh",
+      "accepted": true
+    },
+    {
+      "name": "total-unit-J",
+      "accepted": true
+    },
+    {
+      "name": "free-note",
+      "accepted": true
+    },
+    {
+      "name": "inside-numeric-tolerance",
+      "accepted": true
+    }
+  ],
+  "invalid_details": [
+    {
+      "name": "values-attached-to-wrong-devices",
+      "rejected": true,
+      "errors": [
+        "incorrect energy: alpha",
+        "incorrect energy: beta"
+      ]
+    },
+    {
+      "name": "missing-device",
+      "rejected": true,
+      "errors": [
+        "device coverage differs from the specification",
+        "total disagrees with the submitted device energies"
+      ]
+    },
+    {
+      "name": "duplicate-device",
+      "rejected": true,
+      "errors": [
+        "duplicate device identifier"
+      ]
+    },
+    {
+      "name": "unknown-device",
+      "rejected": true,
+      "errors": [
+        "unexpected device identifier"
+      ]
+    },
+    {
+      "name": "wrong-total",
+      "rejected": true,
+      "errors": [
+        "incorrect total",
+        "total disagrees with the submitted device energies"
+      ]
+    },
+    {
+      "name": "wrong-device-energy",
+      "rejected": true,
+      "errors": [
+        "incorrect energy: alpha",
+        "total disagrees with the submitted device energies"
+      ]
+    },
+    {
+      "name": "boolean-in-place-of-number",
+      "rejected": true,
+      "errors": [
+        "value must be a number, not a boolean or string"
+      ]
+    },
+    {
+      "name": "nan-value",
+      "rejected": true,
+      "errors": [
+        "value must be finite and nonnegative"
+      ]
+    },
+    {
+      "name": "infinite-value",
+      "rejected": true,
+      "errors": [
+        "value must be finite and nonnegative"
+      ]
+    },
+    {
+      "name": "negative-energy",
+      "rejected": true,
+      "errors": [
+        "value must be finite and nonnegative"
+      ]
+    },
+    {
+      "name": "unsupported-unit",
+      "rejected": true,
+      "errors": [
+        "unsupported unit"
+      ]
+    },
+    {
+      "name": "number-as-string",
+      "rejected": true,
+      "errors": [
+        "value must be a number, not a boolean or string"
+      ]
+    },
+    {
+      "name": "missing-total",
+      "rejected": true,
+      "errors": [
+        "unexpected top-level schema"
+      ]
+    },
+    {
+      "name": "extra-top-level-field",
+      "rejected": true,
+      "errors": [
+        "unexpected top-level schema"
+      ]
+    },
+    {
+      "name": "empty-energy-list",
+      "rejected": true,
+      "errors": [
+        "device coverage differs from the specification",
+        "total disagrees with the submitted device energies"
+      ]
+    },
+    {
+      "name": "energies-wrong-type",
+      "rejected": true,
+      "errors": [
+        "energies must be a list"
+      ]
+    },
+    {
+      "name": "missing-row-unit",
+      "rejected": true,
+      "errors": [
+        "unexpected quantity schema"
+      ]
+    },
+    {
+      "name": "total-null",
+      "rejected": true,
+      "errors": [
+        "unexpected quantity schema"
+      ]
+    },
+    {
+      "name": "extra-row-field",
+      "rejected": true,
+      "errors": [
+        "unexpected quantity schema"
+      ]
+    },
+    {
+      "name": "note-wrong-type",
+      "rejected": true,
+      "errors": [
+        "note must be a string"
+      ]
+    },
+    {
+      "name": "outside-numeric-tolerance",
+      "rejected": true,
+      "errors": [
+        "incorrect energy: alpha",
+        "total disagrees with the submitted device energies"
+      ]
+    },
+    {
+      "name": "duplicate-json-key",
+      "rejected": true,
+      "errors": [
+        "invalid JSON: duplicate JSON key: total"
+      ]
+    },
+    {
+      "name": "invalid-json",
+      "rejected": true,
+      "errors": [
+        "invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      ]
+    },
+    {
+      "name": "nonstandard-NaN-token",
+      "rejected": true,
+      "errors": [
+        "invalid JSON: non-standard JSON constant: NaN"
+      ]
+    }
+  ],
+  "suite_pass": true
+}

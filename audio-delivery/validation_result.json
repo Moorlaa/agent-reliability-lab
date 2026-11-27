@@ -1,0 +1,18 @@
+{
+  "python_version": "3.12.14",
+  "operating_system": "Linux",
+  "original_false_passes_reproduced": 2,
+  "original_test_methods_rerun": 23,
+  "original_test_exit_code": 0,
+  "riff_regression_test_methods": 5,
+  "test_methods": 28,
+  "test_exit_code": 0,
+  "test_result": "OK",
+  "regenerated_sample_matches_shipped": true,
+  "sample_exit_code": 0,
+  "sample_report": {
+    "passed": true,
+    "clips_inspected": 2,
+    "issues": []
+  }
+}

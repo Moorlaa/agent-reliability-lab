@@ -1,0 +1,23 @@
+{
+  "energies": [
+    {
+      "device": "alpha",
+      "value": 1.1666666666666667,
+      "unit": "Wh"
+    },
+    {
+      "device": "beta",
+      "value": 1.875,
+      "unit": "Wh"
+    },
+    {
+      "device": "gamma",
+      "value": 0.7222222222222222,
+      "unit": "Wh"
+    }
+  ],
+  "total": {
+    "value": 3.763888888888889,
+    "unit": "Wh"
+  }
+}
