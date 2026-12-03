@@ -1,6 +1,8 @@
-# Agent workflow and data validation
+<a name="agent-workflow-and-data-validation"></a>
 
-Executable Python work samples for actions bound to approval, ambiguous commit outcomes and strict data contracts. Each includes a specification, synthetic inputs, observed traces and checks through the public interface.
+# Agent reliability and data validation
+
+Executable Python work samples for approval before writes, recovery after ambiguous commits and strict data contracts. Each includes a specification, synthetic inputs, observed traces and checks through the public interface.
 
 ## Responsibilities and evidence
 
