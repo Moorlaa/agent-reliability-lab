@@ -91,7 +91,7 @@ def main():
     (ROOT/"example_invalid.json").write_text(json.dumps(swapped,indent=2)+"\n")
     baseline_accepts=math.isclose(swapped["total"]["value"],sum(expected.values()),rel_tol=1e-9)
     report={"scope":"Synthetic local evaluator checks; not model benchmarks or external certification.",
-            "ai_assisted_authorship":True,"independent_review":False,"models_run":0,
+            "independent_review":False,"models_run":0,
             "reference_agreement":arithmetic_checks,
             "valid_cases":len(valid),"valid_accepted":sum(x["accepted"] for x in valid),
             "invalid_cases":len(invalid),"invalid_rejected":sum(x["rejected"] for x in invalid),

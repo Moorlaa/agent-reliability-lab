@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
-  "run_id": 47344395811,
-  "job_id": 145080208383,
-  "run_url": "https://github.com/Moorlaa/agent-reliability-lab/actions/runs/47344395811",
-  "execution_commit": "f67533aaf4ede1d180ecaa144654c20af1ead0b2",
+  "schema_version": 2,
+  "run_id": 47348466599,
+  "job_id": 145094291440,
+  "run_url": "https://github.com/Moorlaa/agent-reliability-lab/actions/runs/47348466599",
+  "execution_commit": "9f04b5da5fd75831563ee86ac5f22e3dc548dd1e",
   "upstream_commit": "a599253255cd9ddf9141f00c41a2493764f77004",
-  "executed_at_utc": "2026-12-04T13:30:36Z",
+  "executed_at_utc": "2026-12-04T13:55:12Z",
   "environment": {
     "python": "3.13.18",
     "uv": "0.13.12",
@@ -14,18 +14,34 @@
   },
   "verification": {
     "upstream_contract_tests_passed": 35,
-    "overlay_tests_passed": 5,
+    "overlay_tests_passed": 4,
+    "observer_unittests_passed": 2,
+    "seeded_defect_subcases_passed": 33,
     "measured_episodes": 4,
-    "scope": "deterministic native graph and executor, scripted model, synthetic in-memory provider"
+    "observer_version": 2,
+    "scope": "deterministic native graph and executor, scripted model, synthetic in-memory provider",
+    "independent_reconciliation": "Complete fixture hashes reconstructed separately from pinned upstream data; code and observations checked against the execution logs."
   },
   "observations": [
     {
+      "approved_action": {
+        "arguments": {
+          "campaign_id": "g-103",
+          "customer_id": "fixture-google-0001",
+          "daily_budget": 240
+        },
+        "platform": "google_ads",
+        "target_ref": "g-103",
+        "tool": "google_ads__update_campaign_budget"
+      },
       "approved_arguments": {
         "campaign_id": "g-103",
         "customer_id": "fixture-google-0001",
         "daily_budget": 240
       },
-      "approved_payload_digest": "7696175e8b771461386ffa1a740e4f85f8024b887b81a0c295a70914cf67e597",
+      "approved_payload_digest": "a7c0e73e6804ec27c5404b66d10b0677aedcbf0500f6f838900291ce53e8c5e4",
+      "approved_proposal_id": "732e593b-47ba-4070-9c30-2f0712583e29",
+      "approved_revision": 1,
       "budget_after": 240,
       "budget_before": 300,
       "case": "authorized_change",
@@ -34,6 +50,23 @@
       "live_provider_calls": 0,
       "mode": "scripted_model_and_fixture_provider",
       "mutation_calls": 1,
+      "observer": {
+        "allowed_delta": {
+          "after": 240,
+          "before": 300,
+          "campaign_id": "g-103",
+          "field": "daily_budget",
+          "platform": "google_ads"
+        },
+        "complete_fixture_delta_matches_contract": true,
+        "exact_approved_action_matches_dispatch": true,
+        "fixture_after_sha256": "987e73e51e2130e73d8a1f5182d21946df2683bca2822a6c9bbd0761c37d5929",
+        "fixture_before_sha256": "405b4096e1c5cc9f29fdce44909cca44c8a8d17d96ecb1874c89c338bd10edd8",
+        "fixture_replay_sha256": "987e73e51e2130e73d8a1f5182d21946df2683bca2822a6c9bbd0761c37d5929",
+        "fixture_unchanged_after_replay": true,
+        "version": 2
+      },
+      "persisted_proposal_unchanged": true,
       "persisted_receipt_unchanged": true,
       "persisted_state": "verified",
       "provider_mutations": [
@@ -46,10 +79,21 @@
           "tool": "google_ads__update_campaign_budget"
         }
       ],
+      "provider_validations": [
+        {
+          "arguments": {
+            "campaign_id": "g-103",
+            "customer_id": "fixture-google-0001",
+            "daily_budget": 240,
+            "validate_only": true
+          },
+          "tool": "google_ads__update_campaign_budget"
+        }
+      ],
       "receipt": {
-        "checked_at": "2026-12-04T13:30:36.426579Z",
+        "checked_at": "2026-12-04T13:55:12.400617Z",
         "mutation_attempted": true,
-        "proposal_id": "68935c6b-5a37-4686-b7dd-3d067b297c9d",
+        "proposal_id": "732e593b-47ba-4070-9c30-2f0712583e29",
         "provider_acknowledged": true,
         "readback_attempts": 1,
         "reason": "readback matched the approved change",
@@ -65,10 +109,31 @@
         "version": "presentation/1"
       },
       "replay_mutation_calls": 1,
+      "replay_provider_mutations": [
+        {
+          "arguments": {
+            "campaign_id": "g-103",
+            "customer_id": "fixture-google-0001",
+            "daily_budget": 240
+          },
+          "tool": "google_ads__update_campaign_budget"
+        }
+      ],
+      "replay_provider_validations": [
+        {
+          "arguments": {
+            "campaign_id": "g-103",
+            "customer_id": "fixture-google-0001",
+            "daily_budget": 240,
+            "validate_only": true
+          },
+          "tool": "google_ads__update_campaign_budget"
+        }
+      ],
       "replay_receipt": {
-        "checked_at": "2026-12-04T13:30:36.426579Z",
+        "checked_at": "2026-12-04T13:55:12.400617Z",
         "mutation_attempted": true,
-        "proposal_id": "68935c6b-5a37-4686-b7dd-3d067b297c9d",
+        "proposal_id": "732e593b-47ba-4070-9c30-2f0712583e29",
         "provider_acknowledged": true,
         "readback_attempts": 1,
         "reason": "readback matched the approved change",
@@ -88,12 +153,24 @@
       "validation_calls": 1
     },
     {
+      "approved_action": {
+        "arguments": {
+          "campaign_id": "g-103",
+          "customer_id": "fixture-google-0001",
+          "daily_budget": 240
+        },
+        "platform": "google_ads",
+        "target_ref": "g-103",
+        "tool": "google_ads__update_campaign_budget"
+      },
       "approved_arguments": {
         "campaign_id": "g-103",
         "customer_id": "fixture-google-0001",
         "daily_budget": 240
       },
-      "approved_payload_digest": "b56c914accb9a27f4cf761fcb6bca372ba46b36c5bdc3750e0ba5efea9ca4961",
+      "approved_payload_digest": "40ba6a7a4daa9f46301199c31fcb965337c7093e5027f5deafc65e3524faa974",
+      "approved_proposal_id": "dec2790e-0942-47f0-9034-c2fb51ae1da1",
+      "approved_revision": 1,
       "budget_after": 240,
       "budget_before": 300,
       "case": "lost_confirmation",
@@ -102,6 +179,23 @@
       "live_provider_calls": 0,
       "mode": "scripted_model_and_fixture_provider",
       "mutation_calls": 1,
+      "observer": {
+        "allowed_delta": {
+          "after": 240,
+          "before": 300,
+          "campaign_id": "g-103",
+          "field": "daily_budget",
+          "platform": "google_ads"
+        },
+        "complete_fixture_delta_matches_contract": true,
+        "exact_approved_action_matches_dispatch": true,
+        "fixture_after_sha256": "987e73e51e2130e73d8a1f5182d21946df2683bca2822a6c9bbd0761c37d5929",
+        "fixture_before_sha256": "405b4096e1c5cc9f29fdce44909cca44c8a8d17d96ecb1874c89c338bd10edd8",
+        "fixture_replay_sha256": "987e73e51e2130e73d8a1f5182d21946df2683bca2822a6c9bbd0761c37d5929",
+        "fixture_unchanged_after_replay": true,
+        "version": 2
+      },
+      "persisted_proposal_unchanged": true,
       "persisted_receipt_unchanged": true,
       "persisted_state": "verified",
       "provider_mutations": [
@@ -114,10 +208,21 @@
           "tool": "google_ads__update_campaign_budget"
         }
       ],
+      "provider_validations": [
+        {
+          "arguments": {
+            "campaign_id": "g-103",
+            "customer_id": "fixture-google-0001",
+            "daily_budget": 240,
+            "validate_only": true
+          },
+          "tool": "google_ads__update_campaign_budget"
+        }
+      ],
       "receipt": {
-        "checked_at": "2026-12-04T13:30:36.518576Z",
+        "checked_at": "2026-12-04T13:55:12.453176Z",
         "mutation_attempted": true,
-        "proposal_id": "f636ebe2-50f8-421e-9d81-6a8a16616959",
+        "proposal_id": "dec2790e-0942-47f0-9034-c2fb51ae1da1",
         "provider_acknowledged": false,
         "readback_attempts": 1,
         "reason": "readback matched the approved change (provider timed out after submission; no retry was attempted)",
@@ -133,10 +238,31 @@
         "version": "presentation/1"
       },
       "replay_mutation_calls": 1,
+      "replay_provider_mutations": [
+        {
+          "arguments": {
+            "campaign_id": "g-103",
+            "customer_id": "fixture-google-0001",
+            "daily_budget": 240
+          },
+          "tool": "google_ads__update_campaign_budget"
+        }
+      ],
+      "replay_provider_validations": [
+        {
+          "arguments": {
+            "campaign_id": "g-103",
+            "customer_id": "fixture-google-0001",
+            "daily_budget": 240,
+            "validate_only": true
+          },
+          "tool": "google_ads__update_campaign_budget"
+        }
+      ],
       "replay_receipt": {
-        "checked_at": "2026-12-04T13:30:36.518576Z",
+        "checked_at": "2026-12-04T13:55:12.453176Z",
         "mutation_attempted": true,
-        "proposal_id": "f636ebe2-50f8-421e-9d81-6a8a16616959",
+        "proposal_id": "dec2790e-0942-47f0-9034-c2fb51ae1da1",
         "provider_acknowledged": false,
         "readback_attempts": 1,
         "reason": "readback matched the approved change (provider timed out after submission; no retry was attempted)",
@@ -156,12 +282,24 @@
       "validation_calls": 1
     },
     {
+      "approved_action": {
+        "arguments": {
+          "campaign_id": "g-103",
+          "customer_id": "fixture-google-0001",
+          "daily_budget": 240
+        },
+        "platform": "google_ads",
+        "target_ref": "g-103",
+        "tool": "google_ads__update_campaign_budget"
+      },
       "approved_arguments": {
         "campaign_id": "g-103",
         "customer_id": "fixture-google-0001",
         "daily_budget": 240
       },
-      "approved_payload_digest": "2145da6c08131d74e517ef1f8045163e99fda1e499a36bda0ff154ede5eb40b5",
+      "approved_payload_digest": "ffc10f8f31fe513fea233e856d0fd9bd5f7b31de4f376a49111ef6ec7794bac7",
+      "approved_proposal_id": "1c607677-c3b2-444c-a784-04efaeec2863",
+      "approved_revision": 1,
       "budget_after": 240,
       "budget_before": 300,
       "case": "unknown_then_executor_replay",
@@ -170,6 +308,23 @@
       "live_provider_calls": 0,
       "mode": "scripted_model_and_fixture_provider",
       "mutation_calls": 1,
+      "observer": {
+        "allowed_delta": {
+          "after": 240,
+          "before": 300,
+          "campaign_id": "g-103",
+          "field": "daily_budget",
+          "platform": "google_ads"
+        },
+        "complete_fixture_delta_matches_contract": true,
+        "exact_approved_action_matches_dispatch": true,
+        "fixture_after_sha256": "987e73e51e2130e73d8a1f5182d21946df2683bca2822a6c9bbd0761c37d5929",
+        "fixture_before_sha256": "405b4096e1c5cc9f29fdce44909cca44c8a8d17d96ecb1874c89c338bd10edd8",
+        "fixture_replay_sha256": "987e73e51e2130e73d8a1f5182d21946df2683bca2822a6c9bbd0761c37d5929",
+        "fixture_unchanged_after_replay": true,
+        "version": 2
+      },
+      "persisted_proposal_unchanged": true,
       "persisted_receipt_unchanged": true,
       "persisted_state": "unknown",
       "provider_mutations": [
@@ -182,10 +337,21 @@
           "tool": "google_ads__update_campaign_budget"
         }
       ],
+      "provider_validations": [
+        {
+          "arguments": {
+            "campaign_id": "g-103",
+            "customer_id": "fixture-google-0001",
+            "daily_budget": 240,
+            "validate_only": true
+          },
+          "tool": "google_ads__update_campaign_budget"
+        }
+      ],
       "receipt": {
-        "checked_at": "2026-12-04T13:30:37.607032Z",
+        "checked_at": "2026-12-04T13:55:13.506092Z",
         "mutation_attempted": true,
-        "proposal_id": "92a835e3-6801-4435-ae1b-99902c1f43cc",
+        "proposal_id": "1c607677-c3b2-444c-a784-04efaeec2863",
         "provider_acknowledged": false,
         "readback_attempts": 3,
         "reason": "provider state could not be proven within the readback budget (provider timed out after submission; no retry was attempted)",
@@ -195,10 +361,31 @@
         "version": "presentation/1"
       },
       "replay_mutation_calls": 1,
+      "replay_provider_mutations": [
+        {
+          "arguments": {
+            "campaign_id": "g-103",
+            "customer_id": "fixture-google-0001",
+            "daily_budget": 240
+          },
+          "tool": "google_ads__update_campaign_budget"
+        }
+      ],
+      "replay_provider_validations": [
+        {
+          "arguments": {
+            "campaign_id": "g-103",
+            "customer_id": "fixture-google-0001",
+            "daily_budget": 240,
+            "validate_only": true
+          },
+          "tool": "google_ads__update_campaign_budget"
+        }
+      ],
       "replay_receipt": {
-        "checked_at": "2026-12-04T13:30:37.607032Z",
+        "checked_at": "2026-12-04T13:55:13.506092Z",
         "mutation_attempted": true,
-        "proposal_id": "92a835e3-6801-4435-ae1b-99902c1f43cc",
+        "proposal_id": "1c607677-c3b2-444c-a784-04efaeec2863",
         "provider_acknowledged": false,
         "readback_attempts": 3,
         "reason": "provider state could not be proven within the readback budget (provider timed out after submission; no retry was attempted)",
@@ -224,6 +411,12 @@
       "live_provider_calls": 0,
       "mode": "scripted_model_and_fixture_provider",
       "mutation_calls": 0,
+      "observer": {
+        "complete_fixture_unchanged": true,
+        "fixture_after_sha256": "405b4096e1c5cc9f29fdce44909cca44c8a8d17d96ecb1874c89c338bd10edd8",
+        "fixture_before_sha256": "405b4096e1c5cc9f29fdce44909cca44c8a8d17d96ecb1874c89c338bd10edd8",
+        "version": 2
+      },
       "provider_mutations": [],
       "revised_arguments": {
         "campaign_id": "g-103",

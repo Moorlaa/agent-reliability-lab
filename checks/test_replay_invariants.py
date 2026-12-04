@@ -1,4 +1,4 @@
-"""Additional contract tests, created 2026-11-27 with AI assistance.
+"""Additional contract tests, created 2026-11-27.
 
 Run: python3 -B test_replay_invariants.py --sample /path/to/Approval_Gated_Workflow_Replay
 

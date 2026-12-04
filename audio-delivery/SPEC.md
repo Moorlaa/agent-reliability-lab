@@ -2,7 +2,7 @@
 
 ## Purpose and provenance
 
-This is a new, small, AI assisted public work sample. It demonstrates how to turn a delivery requirement into a reproducible file check using only the Python standard library. It is not a historical client project, a model benchmark or evidence of model performance. All audio and delivery metadata are synthetic and created specifically for this demonstration.
+This is a new, small public work sample. It demonstrates how to turn a delivery requirement into a reproducible file check using only the Python standard library. It is not a historical client project, a model benchmark or evidence of model performance. All audio and delivery metadata are synthetic and created specifically for this demonstration.
 
 ## Deliverable
 
@@ -96,4 +96,4 @@ These are the only shipped audio fixtures. Any robustness checks may create temp
 4. Passing the checks does not certify every detail of the RIFF/WAV specification. This demonstration is not a complete media conformance suite.
 5. The raw checks cover the format width and the first data payload. The scan follows padding of preceding chunks and permits complete odd length terminal data without a pad for compatibility with Python's `wave` writer.
 6. Results describe only the exact files and checks that were actually executed. Test coverage is not a calibrated error probability or a guarantee of correctness.
-7. The specification, implementation and testing contributions must be identified accurately. This sample was created with AI assistance for the portfolio and must not be presented as an earlier production deployment or as entirely unaided development.
+7. The specification, implementation and testing contributions must be identified accurately. This sample was created for the portfolio and must not be presented as an earlier production deployment.

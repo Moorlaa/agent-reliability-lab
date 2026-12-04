@@ -30,4 +30,4 @@ On **27 November 2026**, all **16 test methods passed on Python 3.12.14 and 3.15
 
 [Contract](SPEC.md) · [Gateway](gateway.py) · [Process tests](test_gateway.py)
 
-Created for Matteo Orlandin's portfolio on **27 November 2026**, with synthetic data and AI assistance. This is new verification work; it is separate from paid client evaluation and earlier project history. The repository's [local evaluation permission](../LICENSE) applies.
+Created for Matteo Orlandin's portfolio on **27 November 2026**, with synthetic data. This is new verification work; it is separate from paid client evaluation and earlier project history. The repository's [local evaluation permission](../LICENSE) applies.

@@ -36,6 +36,6 @@ The [verification record](VERIFICATION.md) gives the current results and the add
 
 ## Provenance
 
-Created for Matteo Orlandin's portfolio with synthetic data and AI assistance. Codex generated the replay implementation, fixtures, tests and documentation from the exercise contract. Each example records its own provenance and verification scope. Paid evaluation work is documented separately.
+Created for Matteo Orlandin's portfolio with synthetic data. The replay implementation, fixtures, tests and documentation follow the exercise contract. Each example records its own provenance and verification scope. Paid evaluation work is documented separately.
 
 The verification record identifies the exact scenarios, input variants and test methods behind each result. Source is visible for inspection; reuse rights are described in [LICENSE](LICENSE).

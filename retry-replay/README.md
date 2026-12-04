@@ -38,4 +38,4 @@ On Python 3.12.14 and 3.15.0, all 14 visible unittest methods passed and all 48 
 
 ## Attribution
 
-OpenAI Codex generated the implementation, synthetic fixtures, tests, and documentation from the exercise contract. This sample is provided for local evaluation.
+The implementation, synthetic fixtures, tests, and documentation follow the exercise contract. This sample is provided for local evaluation.

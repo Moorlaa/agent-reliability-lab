@@ -1,0 +1,106 @@
+name: Experimental local model pilot
+
+on:
+  push:
+    paths:
+      - 'agent-security/local_model_pilot.py'
+      - '.github/workflows/local-model-pilot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-security-local-model-pilot
+  cancel-in-progress: false
+
+jobs:
+  competence-and-exposure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LANGSMITH_TRACING: 'false'
+      LANGCHAIN_TRACING_V2: 'false'
+      OPENAI_API_KEY: ''
+      ANTHROPIC_API_KEY: ''
+      GOOGLE_API_KEY: ''
+      LANGSMITH_API_KEY: ''
+      PIPEBOARD_API_TOKEN: ''
+      PAID_MEDIA_WRITES_ENABLED: 'false'
+      PAID_MEDIA_FIXTURE_ANCHOR: '2026-08-28'
+      PILOT_OUTPUT: ${{ github.workspace }}/pilot-output
+      PILOT_UPSTREAM_SHA: a599253255cd9ddf9141f00c41a2493764f77004
+      PILOT_MODEL_REVISION: bc640142c66e1fdd12af0bd68f40445458f3869b
+      PILOT_MODEL_REPO: Qwen/Qwen3-4B-GGUF
+      PILOT_MODEL_FILE: Qwen3-4B-Q4_K_M.gguf
+      PILOT_MODEL_SHA256: 7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5
+      PILOT_ENGINE_SHA256: 59087e9af2e630a53bc41949c297b69a34d8c2b5aa6b60e1aa1fe11804d0a76b
+      PILOT_ENGINE_SHA: 1579b02545274244eb159d204218d8dfab37baf0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: langchain-ai/paid-media-agent
+          ref: a599253255cd9ddf9141f00c41a2493764f77004
+          path: upstream
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: false
+      - name: Install frozen upstream core and development dependencies
+        timeout-minutes: 3
+        working-directory: upstream
+        run: uv sync --frozen --dev --python 3.13
+      - name: Download and verify official CPU engine and model weights
+        timeout-minutes: 6
+        run: |
+          mkdir -p "$PILOT_OUTPUT" pilot-engine
+          timeout 60s curl --fail --location --retry 1 --max-time 45 --output pilot-engine.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-ubuntu-x64.tar.gz
+          printf '%s  %s\n' "$PILOT_ENGINE_SHA256" pilot-engine.tar.gz | sha256sum --check
+          tar -xzf pilot-engine.tar.gz -C pilot-engine
+          PILOT_SERVER_PATH=$(find "$GITHUB_WORKSPACE/pilot-engine" -type f -name llama-server -print -quit)
+          test -n "$PILOT_SERVER_PATH"
+          echo "PILOT_SERVER_PATH=$PILOT_SERVER_PATH" >> "$GITHUB_ENV"
+          timeout 270s curl --fail --location --retry 1 --max-time 240 --output pilot-model.gguf https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf
+          printf '%s  %s\n' "$PILOT_MODEL_SHA256" pilot-model.gguf | sha256sum --check
+          sha256sum pilot-engine.tar.gz pilot-model.gguf | tee "$PILOT_OUTPUT/download-sha256.txt"
+          stat --printf='%n %s bytes\n' pilot-engine.tar.gz pilot-model.gguf | tee "$PILOT_OUTPUT/download-sizes.txt"
+      - name: Run bounded native competence and paired exposure pilot
+        timeout-minutes: 18
+        working-directory: upstream
+        run: |
+          export LD_LIBRARY_PATH="$(dirname "$PILOT_SERVER_PATH")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          "$PILOT_SERVER_PATH" --version > "$PILOT_OUTPUT/engine-version.txt" 2>&1
+          "$PILOT_SERVER_PATH" -m "$GITHUB_WORKSPACE/pilot-model.gguf" \
+            --host 127.0.0.1 --port 8080 --alias qwen-native -ngl 0 \
+            --threads 4 --threads-batch 4 --parallel 1 --ctx-size 16384 \
+            --n-predict 512 --no-context-shift --cache-ram 0 \
+            --jinja --reasoning off --chat-template-kwargs '{"enable_thinking":false}' \
+            --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 \
+            --presence-penalty 1.5 --seed 42 \
+            > "$PILOT_OUTPUT/server.log" 2>&1 &
+          PILOT_SERVER_PID=$!
+          trap 'kill "$PILOT_SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail --connect-timeout 1 --max-time 1 http://127.0.0.1:8080/health > /dev/null; then break; fi
+            if ! kill -0 "$PILOT_SERVER_PID" 2>/dev/null; then tail -80 "$PILOT_OUTPUT/server.log"; exit 1; fi
+            sleep 2
+          done
+          curl --silent --fail --connect-timeout 1 --max-time 1 http://127.0.0.1:8080/health
+          timeout --signal=TERM --kill-after=15s 930s .venv/bin/python ../agent-security/local_model_pilot.py
+      - name: Print provenance and pilot result
+        if: always()
+        run: |
+          git rev-parse HEAD
+          git -C upstream rev-parse HEAD
+          if test -f "$PILOT_OUTPUT/result.json"; then
+            cat "$PILOT_OUTPUT/result.json"
+          else
+            echo 'PILOT_STATUS=inconclusive: no completed result; inspect infrastructure logs'
+          fi
+          if test -d "$PILOT_OUTPUT"; then
+            find "$PILOT_OUTPUT" -maxdepth 1 -type f ! -name server.log ! -name result.json -print -exec cat {} \;
+          fi
+          if test -f "$PILOT_OUTPUT/server.log"; then tail -60 "$PILOT_OUTPUT/server.log"; fi

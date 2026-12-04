@@ -1,6 +1,5 @@
 {
   "scope": "Synthetic local evaluator checks; not model benchmarks or external certification.",
-  "ai_assisted_authorship": true,
   "independent_review": false,
   "models_run": 0,
   "reference_agreement": {

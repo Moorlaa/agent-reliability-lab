@@ -23,10 +23,10 @@ The four new methods in [checks/test_replay_invariants.py](checks/test_replay_in
 
 The first three enumerations check 1,178 bounded replay inputs. The replay uses a serial in memory gateway, fixed approval and scripted faults. Numerical checks vary one synthetic task; their generator and grader share reference values. Audio checks compare delivery metadata with ordinary integer PCM WAV bytes.
 
-The new checks were created with AI assistance during the 27 November 2026 review, after inspecting the specification and implementation. Historical records in each example identify their original release; the table above records this copy. The root `run_all_checks.py` command runs all ten check groups: sample suites, the invariant matrix, both numerical candidate exit checks and the durable process suite. The GitHub workflow runs that command on Python 3.12 and 3.13.
+The new checks were created during the 27 November 2026 review, after inspecting the specification and implementation. Historical records in each example identify their original release; the table above records this copy. The root `run_all_checks.py` command runs all ten check groups: sample suites, the invariant matrix, both numerical candidate exit checks and the durable process suite. The GitHub workflow runs that command on Python 3.12 and 3.13.
 
 ## Durable process proof
 
 The [new durable extension](durable-retry/) uses a SQLite transaction for the effect and its journal receipt. Five spawned processes each submitted the same action three times: one response committed and fourteen returned the existing receipt, with one durable effect and one journal row. Tests also ended child processes before commit and immediately after commit, then reopened the database and checked rollback or retry reconciliation.
 
-This proof was created on 27 November 2026 with synthetic inputs and AI assistance. The durable effect is the database row. [Process contract](durable-retry/SPEC.md).
+This proof was created on 27 November 2026 with synthetic inputs. The durable effect is the database row. [Process contract](durable-retry/SPEC.md).

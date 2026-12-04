@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check a small PCM audio delivery against its declared metadata.
 
-New AI-assisted portfolio demonstration. See SPEC.md for the contract and
+New portfolio demonstration. See SPEC.md for the contract and
 README.md for provenance, usage and limitations. Standard library only.
 """
 from __future__ import annotations

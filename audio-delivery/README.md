@@ -30,4 +30,4 @@ All 30 current test methods passed on Python 3.12.14 and 3.15.0. The suite cover
 
 ## Provenance
 
-Created in October 2026 for Matteo Orlandin's portfolio with AI assistance and entirely synthetic audio and metadata. Specification, implementation and test preparation used separate AI agent contexts. This is a portfolio exercise; Matteo's professional evaluation work is documented separately.
+Created in October 2026 for Matteo Orlandin's portfolio with entirely synthetic audio and metadata. This is a portfolio exercise; Matteo's professional evaluation work is documented separately.

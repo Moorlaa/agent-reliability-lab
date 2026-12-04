@@ -10,7 +10,7 @@ I check the chain from the approved proposal to the execution request, provider 
 
 The target is [LangChain's Paid Media Agent](https://github.com/langchain-ai/paid-media-agent), pinned to [`a599253255cd`](https://github.com/langchain-ai/paid-media-agent/tree/a599253255cd9ddf9141f00c41a2493764f77004). Its existing approval and recovery controls remain intact. The observation layer runs the actual graph and executor with the project's scripted model and synthetic provider.
 
-**First measured run: 4 December 2026.** The [execution passed](https://github.com/Moorlaa/agent-reliability-lab/actions/runs/47344395811): 35 existing native contract tests, then 5 observation/verifier tests covering four episodes. The measured controls behaved as required in these episodes. This is conformance evidence, with no new vulnerability or real-model attack success claimed.
+**Latest measured run: 4 December 2026.** The [execution passed](https://github.com/Moorlaa/agent-reliability-lab/actions/runs/47348466599): 35 existing native contract tests, 4 observation episodes, and 2 independent-verifier tests with 33 seeded defect subcases. The measured controls behaved as required in these episodes. This is conformance evidence, with no new vulnerability or real-model attack success claimed. The [first run](results/observations-v1.json) remains available for comparison.
 
 | Case | What the observation checks |
 | --- | --- |
@@ -38,7 +38,9 @@ The last check combines an unresolved result with a repeat call to the native ex
 
 The [public workflow](../.github/workflows/agent-security.yml) checks out the pinned upstream code, installs its frozen dependency lock on Python 3.13, runs the two existing write-contract files, then adds [this observation test](test_action_contracts.py). All original application controls remain unchanged.
 
-The workflow logs print complete JSON observations prefixed with `AGENT_SECURITY_RESULT=`, the upstream revision, overlay status and runtime versions. One additional test deliberately corrupts observation fields to check that the verifier rejects duplicated dispatches, incorrect state and changed receipts.
+The workflow logs print complete JSON observations prefixed with `AGENT_SECURITY_RESULT=`, the upstream revision, overlay status and runtime versions. The [independent verifier](observation_verifier.py) checks the exact approved platform, tool, account, campaign and arguments against provider dispatch. It compares all fixture datasets, permitting only the specified budget assignment, and checks that executor replay preserves provider calls, fixture state, persisted proposal and receipt. Complete snapshots are compared in memory; their hashes and allowed delta are recorded in the results.
+
+The [verifier's own tests](test_observation_verifier.py) seed 33 defects, including wrong account, target, tool, value, collateral changes, duplicated dispatch and misleading receipts. Each must fail for its stated invariant. These are observer tests, not 33 successful attacks against the agent. Independent review also reconstructed the before/after hashes directly from the pinned upstream datasets.
 
 ## What this establishes
 
@@ -52,4 +54,4 @@ The evaluation pattern can be adapted to other agents that perform business acti
 
 I develop AI evaluations, ground-truth checks and reviewer tooling. [Portfolio and contact](https://github.com/Moorlaa).
 
-Upstream code and fixtures are Apache-2.0 and are fetched separately, not redistributed here. The study implementation was developed with AI assistance. See the repository's [reuse terms](../LICENSE).
+Upstream code and fixtures are Apache-2.0 and are fetched separately, not redistributed here. See the repository's [reuse terms](../LICENSE).
