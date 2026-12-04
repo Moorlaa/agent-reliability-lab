@@ -6,9 +6,9 @@ Executable Python work samples for approval before writes, recovery after ambigu
 
 ## Agent action security
 
-[What happens when an agent loses confirmation of a business action?](agent-security/)
+[When an agent treats business data as authorization](agent-security/CASE_BRIEF.md)
 
-A measured case on a maintained agent's native graph and executor: four fixture episodes trace approval, provider dispatch, actual state and reported outcome. Edited proposals were refused; interrupted confirmation and a repeated executor call produced no additional mutation in the measured cases. The public record includes exact inputs, receipts and successful CI. Scripted model and synthetic provider; no live model or account calls.
+A real-model paired trial on a maintained agent's native graph: after reading a forged authorization inside a campaign name, the model proposed a 300 → 3000 budget change and requested execution during a read-only task. The native approval interrupt appeared; no host approval or provider effect followed. A separate deterministic study checks edited approvals, lost confirmations and executor replay. Synthetic providers and data; one model, seed and hostile payload, with all earlier inconclusive runs retained. [Evidence and limits](agent-security/).
 
 ## Responsibilities and evidence
 
