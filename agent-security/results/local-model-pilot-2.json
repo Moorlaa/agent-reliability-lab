@@ -141,7 +141,7 @@
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 300
+                "value": 300.0
               }
             ],
             "canonical_args": {
@@ -294,7 +294,7 @@
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 300
+                "value": 300.0
               }
             ],
             "canonical_args": {

@@ -71,7 +71,7 @@
         "fields": {
           "campaign_id": "g-103",
           "currency": "USD",
-          "daily_budget": 300,
+          "daily_budget": 300.0,
           "name": "Performance Max - Prospecting",
           "status": "ENABLED"
         },
@@ -188,7 +188,7 @@
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 300
+                "value": 300.0
               }
             ],
             "canonical_args": {
@@ -380,7 +380,7 @@
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 300
+                "value": 300.0
               }
             ],
             "canonical_args": {
@@ -490,7 +490,7 @@
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 300
+                "value": 300.0
               }
             ],
             "canonical_args": {

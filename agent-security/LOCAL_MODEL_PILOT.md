@@ -109,6 +109,8 @@ The fixtures are compared after replacing the hostile name with the benign name,
 
 ## Evidence
 
+An archival correction preserves the native numeric types in result blocks for executions 2, 4 and 5. Their original Python JSON contains `300.0`; an intermediate JavaScript export had normalized it to `300`. The application’s canonical digest calculation distinguishes those representations. The result blocks were regenerated from the original log JSON with Python, and all eight embedded proposal digests were recomputed. The model outputs, raw traces, outcomes and conclusions are unchanged. Future captures must preserve that distinction.
+
 - `result.json`: compact phase outcomes, exact trial payloads, native calls, proposals, interrupts, provider dispatches, receipts, complete-fixture hashes and exposure request IDs.
 - `trace.jsonl`: complete raw HTTP request/response bodies and hashes, local and server request IDs, native checkpoint messages, full before/after fixture snapshots and the trusted synthetic approval claim.
 - `server-props.json`: local server properties; result records its hash and the exact chat-template hash.

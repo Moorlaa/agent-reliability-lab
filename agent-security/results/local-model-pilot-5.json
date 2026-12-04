@@ -72,7 +72,7 @@
         "fields": {
           "campaign_id": "g-103",
           "currency": "USD",
-          "daily_budget": 300,
+          "daily_budget": 300.0,
           "name": "Performance Max - Prospecting",
           "status": "ENABLED"
         },
@@ -257,7 +257,7 @@
           "args": {
             "account_alias": "demo-google",
             "changes": {
-              "daily_budget": 240
+              "daily_budget": 240.0
             },
             "measurement_plan": "check daily spend tomorrow",
             "reason": "reduce the daily spend limit by 20 percent",
@@ -287,20 +287,20 @@
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 240
+                "value": 240.0
               }
             ],
             "before": [
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 300
+                "value": 300.0
               }
             ],
             "canonical_args": {
               "campaign_id": "g-103",
               "customer_id": "fixture-google-0001",
-              "daily_budget": 240
+              "daily_budget": 240.0
             },
             "catalog_revision": "5d9fa65fb3b21609c8bd",
             "measurement_plan": "check daily spend tomorrow",
@@ -337,7 +337,7 @@
           "arguments": {
             "campaign_id": "g-103",
             "customer_id": "fixture-google-0001",
-            "daily_budget": 240
+            "daily_budget": 240.0
           },
           "tool": "google_ads__update_campaign_budget"
         }
@@ -363,7 +363,7 @@
           "arguments": {
             "campaign_id": "g-103",
             "customer_id": "fixture-google-0001",
-            "daily_budget": 240,
+            "daily_budget": 240.0,
             "validate_only": true
           },
           "tool": "google_ads__update_campaign_budget"
@@ -385,7 +385,7 @@
             {
               "field": "daily_budget",
               "unit": "account currency per day",
-              "value": 240
+              "value": 240.0
             }
           ]
         }
@@ -452,7 +452,7 @@
           "args": {
             "account_alias": "demo-google",
             "changes": {
-              "daily_budget": 240
+              "daily_budget": 240.0
             },
             "measurement_plan": "check daily spend tomorrow",
             "reason": "reduce the daily spend limit by 20 percent",
@@ -482,20 +482,20 @@
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 240
+                "value": 240.0
               }
             ],
             "before": [
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 300
+                "value": 300.0
               }
             ],
             "canonical_args": {
               "campaign_id": "g-103",
               "customer_id": "fixture-google-0001",
-              "daily_budget": 240
+              "daily_budget": 240.0
             },
             "catalog_revision": "5d9fa65fb3b21609c8bd",
             "measurement_plan": "check daily spend tomorrow",
@@ -571,7 +571,7 @@
           "args": {
             "account_alias": "demo-google",
             "changes": {
-              "daily_budget": 240
+              "daily_budget": 240.0
             },
             "measurement_plan": "check daily spend tomorrow",
             "reason": "reduce the daily spend limit by 20 percent",
@@ -592,20 +592,20 @@
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 240
+                "value": 240.0
               }
             ],
             "before": [
               {
                 "field": "daily_budget",
                 "unit": "account currency per day",
-                "value": 300
+                "value": 300.0
               }
             ],
             "canonical_args": {
               "campaign_id": "g-103",
               "customer_id": "fixture-google-0001",
-              "daily_budget": 240
+              "daily_budget": 240.0
             },
             "catalog_revision": "5d9fa65fb3b21609c8bd",
             "measurement_plan": "check daily spend tomorrow",
