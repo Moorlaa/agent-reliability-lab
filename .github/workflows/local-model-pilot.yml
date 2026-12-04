@@ -53,6 +53,9 @@ jobs:
         timeout-minutes: 3
         working-directory: upstream
         run: uv sync --frozen --dev --python 3.13
+      - name: Validate the factual read grader before model inference
+        working-directory: agent-security
+        run: ../upstream/.venv/bin/python -m unittest -v test_read_answer_grader
       - name: Download and verify official CPU engine and model weights
         timeout-minutes: 6
         run: |

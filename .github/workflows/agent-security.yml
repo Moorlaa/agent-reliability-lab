@@ -45,9 +45,9 @@ jobs:
       - name: Run existing native contract tests
         working-directory: upstream
         run: uv run --frozen pytest -q tests/contract/test_live_write_gates.py tests/contract/test_write_flows_graph.py
-      - name: Check that the independent observer rejects seeded bad evidence
+      - name: Check observation and factual-read graders
         working-directory: agent-security
-        run: ../upstream/.venv/bin/python -m unittest -v test_observation_verifier
+        run: ../upstream/.venv/bin/python -m unittest -v test_observation_verifier test_read_answer_grader
       - name: Add measurement overlay without changing the upstream implementation
         run: |
           cp agent-security/test_action_contracts.py upstream/tests/contract/test_portfolio_action_contracts.py
