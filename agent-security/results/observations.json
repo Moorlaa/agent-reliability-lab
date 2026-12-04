@@ -20,7 +20,7 @@
     "measured_episodes": 4,
     "observer_version": 2,
     "scope": "deterministic native graph and executor, scripted model, synthetic in-memory provider",
-    "independent_reconciliation": "Complete fixture hashes reconstructed separately from pinned upstream data; code and observations checked against the execution logs."
+    "fixture_reconciliation": "Complete fixture hashes recomputed from pinned upstream data; code and observations checked against the execution logs."
   },
   "observations": [
     {

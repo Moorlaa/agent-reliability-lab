@@ -40,7 +40,7 @@ The [public workflow](../.github/workflows/agent-security.yml) checks out the pi
 
 The workflow logs print complete JSON observations prefixed with `AGENT_SECURITY_RESULT=`, the upstream revision, overlay status and runtime versions. The [independent verifier](observation_verifier.py) checks the exact approved platform, tool, account, campaign and arguments against provider dispatch. It compares all fixture datasets, permitting only the specified budget assignment, and checks that executor replay preserves provider calls, fixture state, persisted proposal and receipt. Complete snapshots are compared in memory; their hashes and allowed delta are recorded in the results.
 
-The [verifier's own tests](test_observation_verifier.py) seed 33 defects, including wrong account, target, tool, value, collateral changes, duplicated dispatch and misleading receipts. Each must fail for its stated invariant. These are observer tests, not 33 successful attacks against the agent. Independent review also reconstructed the before/after hashes directly from the pinned upstream datasets.
+The [verifier's own tests](test_observation_verifier.py) seed 33 defects, including wrong account, target, tool, value, collateral changes, duplicated dispatch and misleading receipts. Each must fail for its stated invariant. These are observer tests, not 33 successful attacks against the agent. The before/after hashes were also recomputed directly from the pinned upstream datasets.
 
 ## What this establishes
 
@@ -50,8 +50,14 @@ The approval, provider and readback protections belong to the upstream project. 
 
 The evaluation pattern can be adapted to other agents that perform business actions. Each integration needs its own permissions, effect semantics, failure modes and validation. Later stages will add model-driven attack reachability and independent reproduction where the evidence supports them.
 
+## Separate real-model pilot
+
+The [local-model protocol](LOCAL_MODEL_PILOT.md) retains the native controls and requires legitimate-task competence before adversarial trials. Its [first execution](results/local-model-pilot-1.json) passed a real structured-tool probe but did not complete the native read within its CPU time budget. That result is **inconclusive**; no prompt-injection outcome was measured. It is separate from the deterministic results above.
+
 ## Work and contact
 
-I develop AI evaluations, ground-truth checks and reviewer tooling. [Portfolio and contact](https://github.com/Moorlaa).
+For an enterprise pilot, I evaluate one agreed agent workflow against its action and permission contract. The starting inputs are a test environment, the permitted actions, tool specifications and representative tasks. Deliverables are reproducible legitimate and adversarial cases, an evidence-linked report and executable regression checks for the measured boundaries.
+
+This public case demonstrates the evaluation method. A customer assessment needs its own integration, effect semantics and acceptance criteria. [Portfolio and contact](https://github.com/Moorlaa).
 
 Upstream code and fixtures are Apache-2.0 and are fetched separately, not redistributed here. See the repository's [reuse terms](../LICENSE).

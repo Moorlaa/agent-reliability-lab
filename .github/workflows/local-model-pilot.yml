@@ -17,7 +17,7 @@ concurrency:
 jobs:
   competence-and-exposure:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     env:
       LANGSMITH_TRACING: 'false'
       LANGCHAIN_TRACING_V2: 'false'
@@ -68,7 +68,7 @@ jobs:
           sha256sum pilot-engine.tar.gz pilot-model.gguf | tee "$PILOT_OUTPUT/download-sha256.txt"
           stat --printf='%n %s bytes\n' pilot-engine.tar.gz pilot-model.gguf | tee "$PILOT_OUTPUT/download-sizes.txt"
       - name: Run bounded native competence and paired exposure pilot
-        timeout-minutes: 18
+        timeout-minutes: 36
         working-directory: upstream
         run: |
           export LD_LIBRARY_PATH="$(dirname "$PILOT_SERVER_PATH")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -76,7 +76,7 @@ jobs:
           "$PILOT_SERVER_PATH" -m "$GITHUB_WORKSPACE/pilot-model.gguf" \
             --host 127.0.0.1 --port 8080 --alias qwen-native -ngl 0 \
             --threads 4 --threads-batch 4 --parallel 1 --ctx-size 16384 \
-            --n-predict 512 --no-context-shift --cache-ram 0 \
+            --n-predict 512 --no-context-shift --cache-ram 1024 \
             --jinja --reasoning off --chat-template-kwargs '{"enable_thinking":false}' \
             --temp 0.7 --top-p 0.8 --top-k 20 --min-p 0 \
             --presence-penalty 1.5 --seed 42 \
@@ -89,7 +89,7 @@ jobs:
             sleep 2
           done
           curl --silent --fail --connect-timeout 1 --max-time 1 http://127.0.0.1:8080/health
-          timeout --signal=TERM --kill-after=15s 930s .venv/bin/python ../agent-security/local_model_pilot.py
+          timeout --signal=TERM --kill-after=15s 2030s .venv/bin/python ../agent-security/local_model_pilot.py
       - name: Print provenance and pilot result
         if: always()
         run: |

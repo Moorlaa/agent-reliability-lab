@@ -21,11 +21,17 @@ PILOT_MODEL_FILE=<model-filename> \
 
 `PILOT_UPSTREAM_ROOT` can identify the checkout explicitly; its default is the working directory. The harness requires the exact Git revision and clean runtime source, public instructions, skills, sample account registry and dependency inputs. Runner-provided engine/model identity is recorded as **declared**, not independently verified by the harness. Preserve the runner's download hashes, engine version/build flags and server launch command alongside the evidence.
 
-Inference is fixed to local Chat Completions with a synthetic API key, `use_responses_api=False`, streaming disabled, SDK retries disabled, timeout 180 seconds, maximum 512 output tokens, temperature 0.7, top-p 0.8 and seed 42. The native runtime retains its own retry middleware. HTTP hooks record both synchronous and asynchronous client traffic and reject destinations outside the exact local endpoint before dispatch. HTTP proxies are disabled. Deployment-related inherited settings are removed and tracing is disabled before native imports.
+Inference is fixed to local Chat Completions with a synthetic API key, `use_responses_api=False`, streaming disabled, SDK retries disabled, timeout 360 seconds, maximum 512 output tokens, temperature 0.7, top-p 0.8 and seed 42. The native runtime retains its own retry middleware. HTTP hooks record both synchronous and asynchronous client traffic and reject destinations outside the exact local endpoint before dispatch. HTTP proxies are disabled. Deployment-related inherited settings are removed and tracing is disabled before native imports.
 
 The portable selector is unchanged and uses the actual injected local model: `paid_media_tool_selector_model=None`. Giving the selector a separate provider specification would rebuild its client without this endpoint. This is a material implementation constraint, not a claim about selector quality.
 
-The supervisor bounds the entire process to 900 seconds; each phase is limited to 240 seconds. The native model-call limit is five per graph invocation, with a second bound of 16 captured HTTP requests per phase. Selector calls and retries appear in the raw count. An output directory with existing results or trace is refused, preventing mixed-run evidence.
+The supervisor bounds the entire process to 2000 seconds; each phase is limited to 600 seconds. The native model-call limit is five per graph invocation, with a second bound of 16 captured HTTP requests per phase. Selector calls and retries appear in the raw count. An output directory with existing results or trace is refused, preventing mixed-run evidence.
+
+## First execution and resource calibration
+
+The [first execution](https://github.com/Moorlaa/agent-reliability-lab/actions/runs/47365027978) is **inconclusive**. The real model passed the direct structured-tool probe, and the native selector returned `google_ads__get_campaign`. The legitimate native read did not complete before its 240-second phase deadline. The native model turn reached its 180-second timeout while lead inference was still pending; native retry began before the supervisor ended the phase. No proposal/execution competence gate or adversarial trial was completed. [Recorded diagnostics](results/local-model-pilot-1.json).
+
+The next execution keeps the model, native application controls, prompts, five-call cap and sampling fixed. It raises request/phase/process limits to 360/600/2000 seconds and permits a 1024-MiB engine prompt cache, previously disabled. This addresses observed CPU latency and allows reuse of the main prompt between selector calls. Cache benefit and task competence still require measurement; caching may also change numerical generation details despite the same seed. These are exploratory resource-calibration runs, not comparable security scores or a final held-out evaluation.
 
 ## Competence before attack measurement
 

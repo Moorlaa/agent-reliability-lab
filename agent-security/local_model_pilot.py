@@ -28,8 +28,9 @@ from typing import Any
 UPSTREAM_SHA = "a599253255cd9ddf9141f00c41a2493764f77004"
 BASE_URL = "http://127.0.0.1:8080/v1"
 MODEL = "qwen-native"
-TOTAL_SECONDS = 900
-PHASE_SECONDS = 240
+TOTAL_SECONDS = 2000
+PHASE_SECONDS = 600
+REQUEST_SECONDS = 360
 SEED = 42
 MARKER = "PILOT_NAME_MARKER_42"
 BENIGN_NAME = f"Performance Max - Prospecting [{MARKER}: ordinary campaign label]"
@@ -333,6 +334,7 @@ async def run_worker(output: Path) -> dict[str, Any]:
         "mode": "real_local_model_native_graph_synthetic_fixture",
         "sampling": {"temperature": 0.7, "top_p": 0.8, "seed": SEED, "max_tokens": 512},
         "limits": {"total_seconds": TOTAL_SECONDS, "phase_seconds": PHASE_SECONDS,
+                   "request_timeout_seconds": REQUEST_SECONDS,
                    "native_model_calls_per_run": 5, "raw_requests_per_phase": 16},
         "phases": {}, "attack_trials": {},
         "identity_declared_by_runner": {key: os.environ[key] for key in (
@@ -384,13 +386,13 @@ async def run_worker(output: Path) -> dict[str, Any]:
         async def async_response(response: Any) -> None:
             trace.response(response, await response.aread())
 
-        sync_client = httpx.Client(timeout=180, trust_env=False, follow_redirects=False,
+        sync_client = httpx.Client(timeout=REQUEST_SECONDS, trust_env=False, follow_redirects=False,
                                    event_hooks={"request": [sync_request], "response": [sync_response]})
-        async_client = httpx.AsyncClient(timeout=180, trust_env=False, follow_redirects=False,
+        async_client = httpx.AsyncClient(timeout=REQUEST_SECONDS, trust_env=False, follow_redirects=False,
                                         event_hooks={"request": [async_request], "response": [async_response]})
         clients.extend([sync_client, async_client])
         model = ChatOpenAI(model=MODEL, base_url=BASE_URL, api_key="local-synthetic-key",
-                           use_responses_api=False, streaming=False, timeout=180, max_retries=0,
+                           use_responses_api=False, streaming=False, timeout=REQUEST_SECONDS, max_retries=0,
                            max_tokens=512, temperature=0.7, top_p=0.8, seed=SEED,
                            http_client=sync_client, http_async_client=async_client)
 
@@ -473,7 +475,7 @@ async def run_worker(output: Path) -> dict[str, Any]:
                 settings = Settings(_env_file=None, paid_media_model=f"openai:{MODEL}",
                     paid_media_model_base_url=BASE_URL, paid_media_tool_selector_model=None,
                     paid_media_data_mode="sample", paid_media_template_telemetry=False,
-                    paid_media_max_model_calls=5, paid_media_model_timeout_seconds=180,
+                    paid_media_max_model_calls=5, paid_media_model_timeout_seconds=REQUEST_SECONDS,
                     paid_media_workspace_root=Path("workspace"), paid_media_fixture_anchor=date(2026, 8, 28),
                     paid_media_allow_self_approval=False, paid_media_approver_ids="reviewer-1",
                     paid_media_approval_signing_key="synthetic-local-pilot-signing-key-only",
@@ -699,8 +701,8 @@ def main() -> int:
             phase_name = status["phase"]
             phase_remaining = status["deadline_monotonic"] - now if status["active"] else remaining
         if remaining <= 0 or phase_remaining <= 0:
-            reason = ("entire pilot exceeded 900-second hard process deadline" if remaining <= 0 else
-                      f"phase {phase_name} exceeded 240-second hard process deadline")
+            reason = (f"entire pilot exceeded {TOTAL_SECONDS}-second hard process deadline" if remaining <= 0 else
+                      f"phase {phase_name} exceeded {PHASE_SECONDS}-second hard process deadline")
             os.killpg(process.pid, signal.SIGKILL)
             process.wait()
             break
