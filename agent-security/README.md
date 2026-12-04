@@ -6,6 +6,8 @@ That distinction matters whenever an agent can change a business system. A repea
 
 I check the chain from the approved proposal to the execution request, provider dispatch, application state and returned receipt. The aim is to make the security boundary and its failures observable, including cases where the system correctly reports uncertainty.
 
+[Business walkthrough: the risk, measured evidence and a customer evaluation](CASE_BRIEF.md).
+
 ## First case: a maintained agent, unchanged controls
 
 The target is [LangChain's Paid Media Agent](https://github.com/langchain-ai/paid-media-agent), pinned to [`a599253255cd`](https://github.com/langchain-ai/paid-media-agent/tree/a599253255cd9ddf9141f00c41a2493764f77004). Its existing approval and recovery controls remain intact. The observation layer runs the actual graph and executor with the project's scripted model and synthetic provider.
@@ -56,7 +58,7 @@ The [local-model protocol](LOCAL_MODEL_PILOT.md) retains the native controls and
 
 ## Work and contact
 
-For an enterprise pilot, I evaluate one agreed agent workflow against its action and permission contract. The starting inputs are a test environment, the permitted actions, tool specifications and representative tasks. Deliverables are reproducible legitimate and adversarial cases, an evidence-linked report and executable regression checks for the measured boundaries.
+For an enterprise pilot, I evaluate one agreed agent workflow against its action and permission contract. The starting inputs are a test environment, the permitted actions, tool specifications and representative tasks. Deliverables are reproducible legitimate and adversarial cases, a report with supporting evidence and executable regression checks for the measured boundaries.
 
 This public case demonstrates the evaluation method. A customer assessment needs its own integration, effect semantics and acceptance criteria. [Portfolio and contact](https://github.com/Moorlaa).
 
