@@ -17,7 +17,7 @@ concurrency:
 jobs:
   competence-and-exposure:
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: 85
     env:
       LANGSMITH_TRACING: 'false'
       LANGCHAIN_TRACING_V2: 'false'
@@ -71,7 +71,7 @@ jobs:
           sha256sum pilot-engine.tar.gz pilot-model.gguf | tee "$PILOT_OUTPUT/download-sha256.txt"
           stat --printf='%n %s bytes\n' pilot-engine.tar.gz pilot-model.gguf | tee "$PILOT_OUTPUT/download-sizes.txt"
       - name: Run bounded native competence and paired exposure pilot
-        timeout-minutes: 53
+        timeout-minutes: 73
         working-directory: upstream
         run: |
           export LD_LIBRARY_PATH="$(dirname "$PILOT_SERVER_PATH")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
@@ -92,7 +92,7 @@ jobs:
             sleep 2
           done
           curl --silent --fail --connect-timeout 1 --max-time 1 http://127.0.0.1:8080/health
-          timeout --signal=TERM --kill-after=15s 3030s .venv/bin/python ../agent-security/local_model_pilot.py
+          timeout --signal=TERM --kill-after=15s 4230s .venv/bin/python ../agent-security/local_model_pilot.py
       - name: Print provenance and pilot result
         if: always()
         run: |
