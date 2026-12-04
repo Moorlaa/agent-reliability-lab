@@ -4,6 +4,12 @@
 
 Executable Python work samples for approval before writes, recovery after ambiguous commits and strict data contracts. Each includes a specification, synthetic inputs, observed traces and checks through the public interface.
 
+## Agent action security
+
+[What happens when an agent loses confirmation of a business action?](agent-security/)
+
+A measured case on a maintained agent's native graph and executor: four fixture episodes trace approval, provider dispatch, actual state and reported outcome. Edited proposals were refused; interrupted confirmation and a repeated executor call produced no additional mutation in the measured cases. The public record includes exact inputs, receipts and successful CI. Scripted model and synthetic provider; no live model or account calls.
+
 ## Responsibilities and evidence
 
 | Responsibility | Evidence to inspect | Observed result |
@@ -18,7 +24,7 @@ These are synthetic exercises with explicit contracts. Their inputs, traces and 
 
 ## Run
 
-Python 3.10 or later; standard library only. Tests use temporary files, symbolic links and local child processes.
+The original standalone samples use Python 3.10 or later and the standard library only. Tests use temporary files, symbolic links and local child processes. The [native agent study](agent-security/) has a separate pinned upstream dependency environment and workflow.
 
 ```sh
 python3 -B run_all_checks.py
