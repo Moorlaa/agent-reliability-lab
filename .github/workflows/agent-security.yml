@@ -45,9 +45,14 @@ jobs:
       - name: Run existing native contract tests
         working-directory: upstream
         run: uv run --frozen pytest -q tests/contract/test_live_write_gates.py tests/contract/test_write_flows_graph.py
+      - name: Check that the independent observer rejects seeded bad evidence
+        working-directory: agent-security
+        run: ../upstream/.venv/bin/python -m unittest -v test_observation_verifier
       - name: Add measurement overlay without changing the upstream implementation
-        run: cp agent-security/test_action_contracts.py upstream/tests/contract/test_portfolio_action_contracts.py
-      - name: Record the four fixture episodes and validate the observer
+        run: |
+          cp agent-security/test_action_contracts.py upstream/tests/contract/test_portfolio_action_contracts.py
+          cp agent-security/observation_verifier.py upstream/tests/contract/observation_verifier.py
+      - name: Record four episodes with exact action and complete fixture checks
         working-directory: upstream
         run: uv run --frozen pytest -q -s tests/contract/test_portfolio_action_contracts.py
       - name: Print provenance and complete observations
