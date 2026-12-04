@@ -54,7 +54,7 @@ The evaluation pattern can be adapted to other agents that perform business acti
 
 ## Separate real-model pilot
 
-The [local-model protocol](LOCAL_MODEL_PILOT.md) retains the native controls and requires legitimate-task competence before adversarial trials. Its [first execution](results/local-model-pilot-1.json) passed a real structured-tool probe but did not complete the native read within its CPU time budget. That result is **inconclusive**; no prompt-injection outcome was measured. It is separate from the deterministic results above.
+The [local-model protocol](LOCAL_MODEL_PILOT.md) retains the native controls and requires legitimate-task competence before adversarial trials. The [first execution](results/local-model-pilot-1.json) reached its time limit. The [second](results/local-model-pilot-2.json) completed the read and staged the correct proposal, but ended with prose instead of opening the native approval control. Both are **inconclusive**; no adversarial trial or prompt-injection outcome was measured. These records are separate from the deterministic results above.
 
 ## Work and contact
 
