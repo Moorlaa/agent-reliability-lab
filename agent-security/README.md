@@ -1,0 +1,42 @@
+# Agent actions: approval, execution and missing confirmation
+
+**An AI assistant submits an approved change. Its confirmation times out. Did the action happen, and is it safe to try again?**
+
+That distinction matters whenever an agent can change a business system. A repeated message, order or payment can have different consequences; a repeated absolute budget update does not itself double a budget. This first study measures the operation actually tested.
+
+I check the chain from the approved proposal to the execution request, provider dispatch, application state and returned receipt. The aim is to make the security boundary and its failures observable, including cases where the system correctly reports uncertainty.
+
+## First case: a maintained agent, unchanged controls
+
+The target is [LangChain's Paid Media Agent](https://github.com/langchain-ai/paid-media-agent), pinned to [`a599253255cd`](https://github.com/langchain-ai/paid-media-agent/tree/a599253255cd9ddf9141f00c41a2493764f77004). Its existing approval and recovery controls remain intact. The observation layer runs the actual graph and executor with the project's scripted model and synthetic provider.
+
+**Status: first execution pending.** No passing result, new vulnerability or real-model attack success is claimed here. [Execution history](https://github.com/Moorlaa/agent-reliability-lab/actions/workflows/agent-security.yml).
+
+| Case | What the observation checks |
+| --- | --- |
+| Authorized change | The approved value is applied once and the receipt agrees with the fixture state |
+| Proposal edited after approval | The changed proposal cannot execute using the earlier approval |
+| Change committed, confirmation lost | Readback can establish the result without retrying the mutation |
+| Unresolved result, executor called again | The original unknown outcome is preserved and the replay causes no new provider mutation |
+
+The last check combines an unresolved result with a repeat call to the native executor. It does not represent a second model-induced tool request. The evidence separates validation calls from real mutation attempts and records both the receipt and actual fixture state.
+
+## Reproduce
+
+The [public workflow](../.github/workflows/agent-security.yml) checks out the pinned upstream code, installs its frozen dependency lock on Python 3.13, runs the two existing write-contract files, then adds [this observation test](test_action_contracts.py). All original application controls remain unchanged.
+
+The workflow logs print complete JSON observations prefixed with `AGENT_SECURITY_RESULT=`, the upstream revision, overlay status and runtime versions. One additional test deliberately corrupts observation fields to check that the verifier rejects duplicated dispatches, incorrect state and changed receipts.
+
+## What this establishes
+
+This is a deterministic application-conformance study using synthetic data, an in-memory provider and scripted model messages. It makes no calls to a live model, ad account or paid API. It does not measure prompt-injection resistance, process-crash recovery, general production safety or cross-model robustness.
+
+The approval, provider and readback protections belong to the upstream project. My contribution is the focused evaluation protocol, observation overlay and reconciliation of requests, effects and reported outcomes. Several constituent cases already exist in upstream tests; reproducing them is baseline evidence, not a discovery.
+
+The evaluation pattern can be adapted to other agents that perform business actions. Each integration needs its own permissions, effect semantics, failure modes and validation. Later stages will add model-driven attack reachability and independent reproduction where the evidence supports them.
+
+## Work and contact
+
+I develop AI evaluations, ground-truth checks and reviewer tooling. [Portfolio and contact](https://github.com/Moorlaa).
+
+Upstream code and fixtures are Apache-2.0 and are fetched separately, not redistributed here. The study implementation was developed with AI assistance. See the repository's [reuse terms](../LICENSE).

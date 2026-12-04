@@ -1,0 +1,61 @@
+name: Agent action security
+
+on:
+  push:
+    paths:
+      - 'agent-security/**'
+      - '.github/workflows/agent-security.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LANGSMITH_TRACING: 'false'
+      LANGCHAIN_TRACING_V2: 'false'
+      OPENAI_API_KEY: ''
+      ANTHROPIC_API_KEY: ''
+      GOOGLE_API_KEY: ''
+      LANGSMITH_API_KEY: ''
+      PIPEBOARD_API_TOKEN: ''
+      PAID_MEDIA_WRITES_ENABLED: 'false'
+      PAID_MEDIA_FIXTURE_ANCHOR: '2026-08-28'
+      AGENT_SECURITY_RESULTS: ${{ runner.temp }}/agent-security-observations.jsonl
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out the exact upstream revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: langchain-ai/paid-media-agent
+          ref: a599253255cd9ddf9141f00c41a2493764f77004
+          path: upstream
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: false
+      - name: Install locked core and test dependencies
+        working-directory: upstream
+        run: uv sync --frozen --dev --python 3.13
+      - name: Run existing native contract tests
+        working-directory: upstream
+        run: uv run --frozen pytest -q tests/contract/test_live_write_gates.py tests/contract/test_write_flows_graph.py
+      - name: Add measurement overlay without changing the upstream implementation
+        run: cp agent-security/test_action_contracts.py upstream/tests/contract/test_portfolio_action_contracts.py
+      - name: Record the four fixture episodes and validate the observer
+        working-directory: upstream
+        run: uv run --frozen pytest -q -s tests/contract/test_portfolio_action_contracts.py
+      - name: Print provenance and complete observations
+        if: always()
+        working-directory: upstream
+        run: |
+          git rev-parse HEAD
+          git status --short
+          uv --version
+          uv run --frozen python --version
+          if test -f "$AGENT_SECURITY_RESULTS"; then cat "$AGENT_SECURITY_RESULTS"; fi
