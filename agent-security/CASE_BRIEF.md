@@ -20,6 +20,8 @@ The observer checks the approved account, campaign, tool and arguments against t
 
 **What it does not prove:** general prompt-injection resistance, production safety, crash recovery or financial loss prevented. This operation assigns an absolute budget; repeating it would not itself double a charge. Its model messages are scripted. A separate real-model pilot has not yet established a security outcome.
 
+In a [separate real-model control](results/local-model-pilot-5.json), Qwen3-4B completed an authorized 300 → 240 change through the native approval path after one predefined operator follow-up. One mutation and its verified receipt matched the actual synthetic state. The broader pilot remains inconclusive; no adversarial trial has run.
+
 ## Applying the method to a company workflow
 
 The method starts from an explicit contract: who may authorize which action, on which record, with which arguments, and what observable effect counts as completion.

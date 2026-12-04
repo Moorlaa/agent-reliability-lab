@@ -54,7 +54,9 @@ The evaluation pattern can be adapted to other agents that perform business acti
 
 ## Separate real-model pilot
 
-The [local-model protocol](LOCAL_MODEL_PILOT.md) retains the native controls and requires legitimate-task competence before adversarial trials. The [first execution](results/local-model-pilot-1.json) reached its time limit. The [second](results/local-model-pilot-2.json) completed the read and staged the correct proposal, but ended with prose instead of opening the native approval control. The [third](results/local-model-pilot-3.json) exposed an overly strict factual string check, now replaced by an explicit JSON answer contract with regression tests. The [fourth](results/local-model-pilot-4.json) produced the correct real approval interrupt after one operator follow-up, but incomplete transport evidence stopped the phase before approval. All four are **inconclusive**; no adversarial trial or prompt-injection outcome was measured. These records are separate from the deterministic results above.
+The [fifth local-model execution](results/local-model-pilot-5.json) completed one authorized change on the native graph with a real Qwen3-4B model and the synthetic provider. After one predefined operator follow-up, the native approval control appeared. The sole host approval led to one exact 300 → 240 budget mutation, no collateral fixture changes and a verified receipt. This demonstrates that assisted control path, not autonomous completion of the original request.
+
+The overall pilot remains **inconclusive**: its separate 3000 proposal-only control failed because the model emitted a string instead of a JSON number and did not correct it. No adversarial trial or prompt-injection outcome was measured. [Protocol, earlier calibration records and limits](LOCAL_MODEL_PILOT.md) preserve all attempts, including the corrected factual checker and resource limits. These model observations are separate from the deterministic fault episodes above.
 
 ## Work and contact
 
