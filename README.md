@@ -4,6 +4,12 @@
 
 Executable Python work samples for approval before writes, recovery after ambiguous commits and strict data contracts. Each includes a specification, synthetic inputs, observed traces and checks through the public interface.
 
+## Benchmark and grader audits
+
+[Service overview and reproducible evidence](benchmark-audit/README.md)
+
+Independent, scoped reviews of benchmark reference answers, grading decisions, parsing and score accounting, with inspectable evidence and reusable task-specific regression checks. The public numerical demonstration shows how an unchanged aggregate can conceal four reversed verdicts.
+
 ## Agent action security
 
 [When an agent treats business data as authorization](agent-security/CASE_BRIEF.md)

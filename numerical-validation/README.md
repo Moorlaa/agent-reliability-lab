@@ -4,6 +4,8 @@ Two grading runs below both report 33.3% on parsed responses, but one rejects tw
 
 This runnable portfolio work sample uses synthetic data so every expected result can be checked against the original inputs, without relying on a model or confidential material.
 
+For how this work sample translates into a scoped client engagement, see the [benchmark and grader audit service overview](../benchmark-audit/README.md): required inputs, deliverables, reproducibility, adaptability and boundaries.
+
 ## 1. A correct total can hide a wrong answer
 
 Three devices consume different amounts of energy. Their values must be associated with the right device, not just add up correctly.
