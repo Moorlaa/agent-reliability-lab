@@ -17,7 +17,7 @@ A real-model paired trial on a maintained agent's native graph: after reading a 
 | Validate the complete proposal before a write | [Durable contract](durable-retry/SPEC.md) and [process tests](durable-retry/test_gateway.py) | A late invalid action prevents the database effect |
 | Recover a result after a process exits | [Durable retry](durable-retry/) | A retry returns the stored receipt with one effect and one journal row in local SQLite |
 | Separate an unresolved response from the write state | [Replay traces](retry-replay/REPORT.md) | A final unacknowledged commit retains its effect and returns a manual decision |
-| Check components when a total still matches | [Numerical guide](numerical-validation/README.md) | Swapped component values are rejected in the synthetic integration task |
+| Check grading rules, reference answers and score accounting | [Numerical verification and grading audit](numerical-validation/README.md) | A deliberately corrupted key reverses four verdicts without changing the aggregate score; parsing coverage and denominator effects are measured separately |
 | Check delivered bytes against declared metadata | [Audio contract](audio-delivery/SPEC.md) | Integer PCM WAV declarations, payload bytes and contained paths are checked |
 
 These are synthetic exercises with explicit contracts. Their inputs, traces and checks can be inspected together.

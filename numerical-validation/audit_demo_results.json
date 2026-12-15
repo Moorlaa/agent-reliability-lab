@@ -1,0 +1,259 @@
+{
+  "scope": "Eight authored synthetic responses to one numerical task; no model runs, client data, real benchmark results or certification.",
+  "reference_joules": {
+    "alpha": "4200",
+    "beta": "6750",
+    "gamma": "2600"
+  },
+  "reference_total_joules": "13550",
+  "reference_reconstruction_agreement": {
+    "alpha": true,
+    "beta": true,
+    "gamma": true
+  },
+  "methods": {
+    "total_only": "Deliberately weak comparator; validates only the submitted total.",
+    "strict": "Unmodified original grader with independently reconstructed reference checked against its key.",
+    "swapped_reference": "Same strict grader with alpha and beta reference values deliberately exchanged.",
+    "parse_policy": "Rejected JSON (including duplicate keys) is UNPARSED; parsed but invalid answers are WRONG. Operational errors abort the demonstration."
+  },
+  "rows": [
+    {
+      "case_id": "correct",
+      "raw_response": "{\"energies\":[{\"device\":\"alpha\",\"value\":4200,\"unit\":\"J\"},{\"device\":\"beta\",\"value\":6750,\"unit\":\"J\"},{\"device\":\"gamma\",\"value\":2600,\"unit\":\"J\"}],\"total\":{\"value\":13550,\"unit\":\"J\"}}",
+      "expected_status": "PASS",
+      "total_only": {
+        "status": "PASS",
+        "errors": []
+      },
+      "strict": {
+        "status": "PASS",
+        "errors": []
+      },
+      "swapped_reference": {
+        "status": "WRONG",
+        "errors": [
+          "incorrect energy: alpha",
+          "incorrect energy: beta"
+        ]
+      }
+    },
+    {
+      "case_id": "valid_alternative",
+      "raw_response": "{\"energies\":[{\"device\":\"gamma\",\"value\":2600,\"unit\":\"J\"},{\"device\":\"beta\",\"value\":1.875,\"unit\":\"Wh\"},{\"device\":\"alpha\",\"value\":4200,\"unit\":\"J\"}],\"total\":{\"value\":13550,\"unit\":\"J\"}}",
+      "expected_status": "PASS",
+      "total_only": {
+        "status": "PASS",
+        "errors": []
+      },
+      "strict": {
+        "status": "PASS",
+        "errors": []
+      },
+      "swapped_reference": {
+        "status": "WRONG",
+        "errors": [
+          "incorrect energy: beta",
+          "incorrect energy: alpha"
+        ]
+      }
+    },
+    {
+      "case_id": "swapped_components",
+      "raw_response": "{\"energies\":[{\"device\":\"alpha\",\"value\":6750,\"unit\":\"J\"},{\"device\":\"beta\",\"value\":4200,\"unit\":\"J\"},{\"device\":\"gamma\",\"value\":2600,\"unit\":\"J\"}],\"total\":{\"value\":13550,\"unit\":\"J\"}}",
+      "expected_status": "WRONG",
+      "total_only": {
+        "status": "PASS",
+        "errors": []
+      },
+      "strict": {
+        "status": "WRONG",
+        "errors": [
+          "incorrect energy: alpha",
+          "incorrect energy: beta"
+        ]
+      },
+      "swapped_reference": {
+        "status": "PASS",
+        "errors": []
+      }
+    },
+    {
+      "case_id": "swapped_alternative",
+      "raw_response": "{\"energies\":[{\"device\":\"gamma\",\"value\":2600,\"unit\":\"J\"},{\"device\":\"alpha\",\"value\":1.875,\"unit\":\"Wh\"},{\"device\":\"beta\",\"value\":4200,\"unit\":\"J\"}],\"total\":{\"value\":13550,\"unit\":\"J\"}}",
+      "expected_status": "WRONG",
+      "total_only": {
+        "status": "PASS",
+        "errors": []
+      },
+      "strict": {
+        "status": "WRONG",
+        "errors": [
+          "incorrect energy: alpha",
+          "incorrect energy: beta"
+        ]
+      },
+      "swapped_reference": {
+        "status": "PASS",
+        "errors": []
+      }
+    },
+    {
+      "case_id": "balanced_offset",
+      "raw_response": "{\"energies\":[{\"device\":\"alpha\",\"value\":4201,\"unit\":\"J\"},{\"device\":\"beta\",\"value\":6749,\"unit\":\"J\"},{\"device\":\"gamma\",\"value\":2600,\"unit\":\"J\"}],\"total\":{\"value\":13550,\"unit\":\"J\"}}",
+      "expected_status": "WRONG",
+      "total_only": {
+        "status": "PASS",
+        "errors": []
+      },
+      "strict": {
+        "status": "WRONG",
+        "errors": [
+          "incorrect energy: alpha",
+          "incorrect energy: beta"
+        ]
+      },
+      "swapped_reference": {
+        "status": "WRONG",
+        "errors": [
+          "incorrect energy: alpha",
+          "incorrect energy: beta"
+        ]
+      }
+    },
+    {
+      "case_id": "wrong_total",
+      "raw_response": "{\"energies\":[{\"device\":\"alpha\",\"value\":4200,\"unit\":\"J\"},{\"device\":\"beta\",\"value\":6750,\"unit\":\"J\"},{\"device\":\"gamma\",\"value\":2600,\"unit\":\"J\"}],\"total\":{\"value\":13549,\"unit\":\"J\"}}",
+      "expected_status": "WRONG",
+      "total_only": {
+        "status": "WRONG",
+        "errors": [
+          "submitted total differs from the reference total"
+        ]
+      },
+      "strict": {
+        "status": "WRONG",
+        "errors": [
+          "incorrect total",
+          "total disagrees with the submitted device energies"
+        ]
+      },
+      "swapped_reference": {
+        "status": "WRONG",
+        "errors": [
+          "incorrect energy: alpha",
+          "incorrect energy: beta",
+          "incorrect total",
+          "total disagrees with the submitted device energies"
+        ]
+      }
+    },
+    {
+      "case_id": "truncated_json",
+      "raw_response": "{",
+      "expected_status": "UNPARSED",
+      "parse_error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "total_only": {
+        "status": "UNPARSED",
+        "errors": []
+      },
+      "strict": {
+        "status": "UNPARSED",
+        "errors": []
+      },
+      "swapped_reference": {
+        "status": "UNPARSED",
+        "errors": []
+      }
+    },
+    {
+      "case_id": "duplicate_key",
+      "raw_response": "{\"energies\":[{\"device\":\"alpha\",\"value\":4200,\"unit\":\"J\"},{\"device\":\"beta\",\"value\":6750,\"unit\":\"J\"},{\"device\":\"gamma\",\"value\":2600,\"unit\":\"J\"}],\"total\":{\"value\":13550,\"unit\":\"J\"},\"total\":{\"value\":13550,\"unit\":\"J\"}}",
+      "expected_status": "UNPARSED",
+      "parse_error": "duplicate JSON key: total",
+      "total_only": {
+        "status": "UNPARSED",
+        "errors": []
+      },
+      "strict": {
+        "status": "UNPARSED",
+        "errors": []
+      },
+      "swapped_reference": {
+        "status": "UNPARSED",
+        "errors": []
+      }
+    }
+  ],
+  "summaries": {
+    "total_only": {
+      "pass": 5,
+      "wrong": 1,
+      "unparsed": 2,
+      "coverage": {
+        "numerator": 6,
+        "denominator": 8
+      },
+      "accuracy_on_parsed": {
+        "numerator": 5,
+        "denominator": 6
+      },
+      "accuracy_on_all_attempts": {
+        "numerator": 5,
+        "denominator": 8
+      }
+    },
+    "strict": {
+      "pass": 2,
+      "wrong": 4,
+      "unparsed": 2,
+      "coverage": {
+        "numerator": 6,
+        "denominator": 8
+      },
+      "accuracy_on_parsed": {
+        "numerator": 2,
+        "denominator": 6
+      },
+      "accuracy_on_all_attempts": {
+        "numerator": 2,
+        "denominator": 8
+      }
+    },
+    "swapped_reference": {
+      "pass": 2,
+      "wrong": 4,
+      "unparsed": 2,
+      "coverage": {
+        "numerator": 6,
+        "denominator": 8
+      },
+      "accuracy_on_parsed": {
+        "numerator": 2,
+        "denominator": 6
+      },
+      "accuracy_on_all_attempts": {
+        "numerator": 2,
+        "denominator": 8
+      }
+    }
+  },
+  "reference_swap_changed_case_ids": [
+    "correct",
+    "valid_alternative",
+    "swapped_components",
+    "swapped_alternative"
+  ],
+  "denominator_comparison": {
+    "same_strict_pass_count": 2,
+    "parsed_only": {
+      "numerator": 2,
+      "denominator": 6
+    },
+    "all_attempts": {
+      "numerator": 2,
+      "denominator": 8
+    },
+    "note": "The all-attempts policy includes unparsed answers in the denominator without reclassifying the underlying parse status."
+  }
+}

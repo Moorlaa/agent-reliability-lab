@@ -19,6 +19,8 @@ CHECKS = (
     ("replay invariant matrix", "", ("checks/test_replay_invariants.py", "-v"), 0),
     ("numerical case matrix", "numerical-validation", ("run_checks.py",), 0),
     ("numerical boundaries", "numerical-validation", ("test_boundaries.py", "-v"), 0),
+    ("grading audit report", "numerical-validation", ("audit_demo.py", "--check"), 0),
+    ("grading audit regressions", "numerical-validation", ("test_audit_demo.py", "-v"), 0),
     ("valid numerical candidate", "numerical-validation", ("grader.py", "example_valid.json"), 0),
     ("invalid numerical candidate rejected", "numerical-validation", ("grader.py", "example_invalid.json"), 1),
     ("audio contract suite", "audio-delivery", ("test_validator.py", "--validator", "validate_delivery.py"), 0),
