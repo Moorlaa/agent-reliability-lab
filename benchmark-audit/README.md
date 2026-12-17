@@ -1,58 +1,49 @@
 # Independent benchmark and grader audits
 
-A benchmark can be reproducible and still be wrong. I review the evaluation instrument itself: its reference answers, grading rules, parsing behavior and score accounting. The aim is to establish which verdicts are supported by the declared task and evidence, not simply reproduce the same headline number.
+**The score stayed at 2 out of 6. Four verdicts changed.** I ran the same grader on the same answers, then swapped two values in the answer key. The headline number gave me no reason to look twice.
 
-This is a scoped engineering service. The public work sample below shows the kinds of failures the review is designed to expose. It is not a packaged scoring product or a claim that a real client's benchmark has already been audited.
+I review the evidence behind benchmark scores for teams deciding whether to rely on an evaluation, change a grader or revisit a release.
+
+[**See the comparison**](../docs/Grading-Audit.pdf) · [What you receive](#what-you-receive) · [Discuss a review](mailto:mattesell372@gmail.com)
 
 ## What the public evidence shows
 
-[**Runnable grading audit and numerical verifier**](../numerical-validation/README.md)
+I wrote eight responses to [one numerical task](../numerical-validation/README.md). Six could be scored. The other two failed to parse.
 
-| Problem | Observed result in the synthetic demonstration |
+| Question | What happened |
 | --- | --- |
-| A correct total hides incorrect components | A total-only check accepts an answer with two swapped device values. The strict verifier rejects it and identifies both incorrect components. |
-| A bad reference key hides behind an unchanged score | Deliberately exchanging two reference values reverses four verdicts (two false passes and two false rejections). The reported pass rate stays at 2/6 (33.3%) of parsed responses. |
-| Parsing changes what a reported score means | The same two accepted responses give 2/6 (33.3%) among parsed answers, 2/8 (25.0%) across all attempts, and 6/8 (75%) parsing coverage. |
+| Can a wrong answer add up to the right total? | Two device values were swapped. A total-only check accepted the answer. Checking each device caught both errors. |
+| Would the overall score reveal a bad answer key? | Two correct answers lost credit and two wrong ones gained it. Both runs reported 2 passes out of 6 scored responses. |
+| Which attempts count? | The pass rate was 33.3% among the six parsed answers and 25% across all eight attempts. The grader parsed 75% of the responses. |
 
-The four reversals are visible at the response level: two valid variants change from Accepted to Rejected and two incorrect swapped-value variants change in the opposite direction. The [full report](../numerical-validation/audit_demo_results.json) retains all eight original response records.
-
-The demonstration contains eight authored responses to **one synthetic numerical task**, not eight independent benchmark tasks. The figures are reported acceptance rates under specified grading rules, not model accuracy or grader-classification accuracy. No model calls, confidential data or production certification are involved.
-
-Inspect the [raw inputs](../numerical-validation/inputs.json), [task contract](../numerical-validation/spec.md), [item-level evidence and rejection reasons](../numerical-validation/audit_demo_results.json), [runnable demonstration](../numerical-validation/audit_demo.py) and [verification record](../VERIFICATION.md).
-
-## How an engagement works
-
-| Stage | What is established |
-| --- | --- |
-| Agree and freeze the scope | Identify the bank (set of benchmark tasks), reference sources, evaluator and parsing/aggregation rules, and the matching raw-response archive. Agree access, versions and acceptance criteria before work starts. |
-| Review the reference and grading decisions | Check each required item against its declared rules and sources. Challenge the evaluator with valid alternatives and plausible invalid or unparseable answers; mark evidence gaps and ambiguous requirements explicitly. |
-| Reconcile results | Replay the agreed archived responses where the matching evaluator is available. Link any disagreements to the affected items, parsing coverage, denominators and reported score. Distinguish observed historical effects from hypothetical sensitivity tests. |
-| Deliver and verify | Provide a documented evidence package and runnable regression checks for the agreed scope. Include the deterministic reruns and corrections to my deliverables needed to complete the agreed scope. |
-
-The engagement covers the agreed bank and archive rather than an arbitrary test quota. New evaluation runs, substantial changes to the agreed inputs, remediation or specialist adjudication can be scoped separately in advance.
+[Compare all eight responses](../numerical-validation/audit_demo_results.json) · [Inspect the inputs](../numerical-validation/inputs.json) · [Read the task](../numerical-validation/spec.md)
 
 ## What you receive
 
-- **Item-level reference evidence:** a disposition for each item, supporting source or reason for uncertainty, expected and observed behavior, and recommended action.
-- **Replay evidence:** a machine-readable record of how the agreed responses map to parsed outcomes, verdicts and aggregated figures, with any differences or missing evidence visible.
-- **Reusable checks:** editable, executable task-specific regression fixtures and run instructions, without reliance on my private tooling. Access to the agreed evaluator may still be required.
-- **Concise findings report:** prioritized issues, affected results, recommendations, limitations and the evidence needed to reproduce the review.
+- **A findings report** ranks the issues by their effect on the decision your team needs to make.
+- **An item review** connects each disputed answer to its source, grading rule and recommended correction.
+- **A replay record** shows which archived responses changed verdict and how much the score moved.
+- **Regression tests** let your team check the next grader version against the same cases.
 
-The review is complete when the agreed evidence and checks are delivered, even if no defects are confirmed. If the original evaluator or raw responses are unavailable, the scope must distinguish an independent specification-based check from a replay of the actual historical grading process.
+## How an engagement works
+
+We agree on the tasks, reference material, evaluator version and acceptance criteria. I check the reference answers independently, investigate the disputed decisions and report where the evidence leaves room for more than one interpretation.
+
+With the original evaluator and responses, I can replay the grading and measure the historical impact. If only the specification is available, I can test the rules against new examples and identify which historical questions remain open.
 
 ## Where the approach can be applied
 
-| Evaluation format | Review focus |
+| Evaluation format | Questions I would check |
 | --- | --- |
-| Structured or numerical outputs | Required fields, units, tolerances, component correctness and valid alternative representations (demonstrated in the public example). |
-| Discrete label and rule-based tasks | Declared label meanings, answer extraction, grading boundaries and score accounting (applicable with the matching bank and evaluator). |
-| Rubric-based or trace-based tasks | Whether observable evidence supports each criterion; alternative valid solutions and ambiguous cases. Domain-specific judgment or inaccessible evidence must be explicitly handled rather than inferred. |
+| Structured or numerical outputs | Can the right total hide a wrong component? Do valid units and equivalent formats receive credit? |
+| Labels and extraction rules | Did an answer fail on its meaning or on how the grader read it? |
+| Rubrics and agent traces | Does the evidence support each criterion? Could a different valid method earn full credit? |
 
-Different banks require different task-specific checks and explicit handling of empty or non-evaluable denominators. The public example assumes its fixed, trusted input fixture. This is not a claim that the numerical verifier implements every possible scoring method or provides legal, safety or regulatory certification.
+For a worked example, see [how a voided shipment made a correct report fail](https://github.com/Moorlaa/evaluation-tooling-showcase/blob/main/benchmark-quality-case-study.md).
 
 ## Reproduce the public work sample
 
-From the repository root, using Python 3.10+ and the standard library:
+Run these commands from the repository root with Python 3.10 or later.
 
 ```sh
 cd numerical-validation
@@ -60,10 +51,12 @@ python3 -B audit_demo.py --check
 python3 -B test_audit_demo.py -v
 ```
 
-The first command compares a freshly computed report with the checked-in evidence; the second asserts the reference arithmetic, all eight response outcomes and the denominator accounting. The original task also has 166 valid variants accepted, 24 seeded invalid variants rejected and four boundary test methods. Those variants are not separate tasks. See the [full reproduction guide](../numerical-validation/README.md#reproduce-the-evidence) for the original checks, and the [repository-wide verification](../VERIFICATION.md) for the broader test suite.
+The first command compares a fresh report with the saved one. The second checks the arithmetic, each verdict and the way the pass rates were calculated.
+
+[Reproduction guide](../numerical-validation/README.md#reproduce-the-evidence) · [Verification record](../VERIFICATION.md) · [Review license](../LICENSE)
 
 ## Evidence and confidentiality
 
-The public verifier is deliberately inspectable synthetic evidence, provided under the repository's [evaluation and review license](../LICENSE). Engagement-specific materials, unpublished tools and implementation details, and client results are handled privately under agreed terms. Client deliverables and their permitted use are agreed in writing; publication is not assumed. No proprietary client data is included in this work sample.
+Client materials and results stay private. We agree on the scope, permitted use of the deliverables and any follow-up work before starting.
 
-For a separate methodological example of reference and rubric defects, see the [benchmark quality case study](https://github.com/Moorlaa/evaluation-tooling-showcase/blob/main/benchmark-quality-case-study.md).
+[Discuss an audit](mailto:mattesell372@gmail.com) · [LinkedIn](https://www.linkedin.com/in/matteo-orlandin-12414329a/) · [Plan an agent pilot](../action-checks/PILOT.md)

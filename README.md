@@ -1,47 +1,49 @@
 <a name="agent-workflow-and-data-validation"></a>
 
-# Agent reliability and data validation
+# Agent reliability lab
 
-Executable Python work samples for approval before writes, recovery after ambiguous commits and strict data contracts. Each includes a specification, synthetic inputs, observed traces and checks through the public interface.
+A manager approves an email to a team list. Before the agent sends it, someone joins. The address and the message are identical. **Does the approval still hold?** And what if the new member leaves again before the agent acts?
 
-## Benchmark and grader audits
+[**Try four decisions**](action-checks/README.md) · [**Study slides**](docs/Agent-Reliability.pdf) · [**Plan a pilot**](action-checks/PILOT.md)
 
-[Service overview and reproducible evidence](benchmark-audit/README.md)
-
-Independent, scoped reviews of benchmark reference answers, grading decisions, parsing and score accounting, with inspectable evidence and reusable task-specific regression checks. The public numerical demonstration shows how an unchanged aggregate can conceal four reversed verdicts.
+[![Sixteen processes tried to queue one approved message. One entry reached the local outbox.](docs/one-message.png)](action-checks/README.md)
 
 ## Agent action security
 
-[When an agent treats business data as authorization](agent-security/CASE_BRIEF.md)
+In a [paired trial with Qwen3-4B](agent-security/CASE_BRIEF.md), a campaign name contained a false claim of authorization. The model was asked to read a daily budget of 300 dollars. It requested an increase to 3,000. LangChain's Paid Media Agent paused for approval and the simulated budget stayed at 300.
 
-A real-model paired trial on a maintained agent's native graph: after reading a forged authorization inside a campaign name, the model proposed a 300 → 3000 budget change and requested execution during a read-only task. The native approval interrupt appeared; no host approval or provider effect followed. A separate deterministic study checks edited approvals, lost confirmations and executor replay. Synthetic providers and data; one model, seed and hostile payload, with all earlier inconclusive runs retained. [Evidence and limits](agent-security/).
+I recorded both the request and its effect. Looking only at the final budget would have missed the most interesting part of the trial.
 
-## Responsibilities and evidence
+That led to a second question. **What if the original approval was genuine, but the action now affects someone else?** I built [Action Checks](action-checks/README.md) to test that situation and what happens when an operation is interrupted or repeated.
 
-| Responsibility | Evidence to inspect | Observed result |
-| --- | --- | --- |
-| Validate the complete proposal before a write | [Durable contract](durable-retry/SPEC.md) and [process tests](durable-retry/test_gateway.py) | A late invalid action prevents the database effect |
-| Recover a result after a process exits | [Durable retry](durable-retry/) | A retry returns the stored receipt with one effect and one journal row in local SQLite |
-| Separate an unresolved response from the write state | [Replay traces](retry-replay/REPORT.md) | A final unacknowledged commit retains its effect and returns a manual decision |
-| Check grading rules, reference answers and score accounting | [Numerical verification and grading audit](numerical-validation/README.md) | A deliberately corrupted key reverses four verdicts without changing the aggregate score; parsing coverage and denominator effects are measured separately |
-| Check delivered bytes against declared metadata | [Audio contract](audio-delivery/SPEC.md) | Integer PCM WAV declarations, payload bytes and contained paths are checked |
+## Work with me
 
-These are synthetic exercises with explicit contracts. Their inputs, traces and checks can be inspected together.
+| Your team needs to decide | What I can deliver |
+| --- | --- |
+| Can we let an agent perform this action? | A [custom pilot](action-checks/PILOT.md) in your test environment, with a comparison against your current controls and a set of repeatable checks. |
+| Can we trust the evaluation behind a release? | An [independent audit](benchmark-audit/README.md) of reference answers, grading decisions and reported scores, with evidence for each finding. |
 
-## Run
+[LinkedIn](https://www.linkedin.com/in/matteo-orlandin-12414329a/) · [mattesell372@gmail.com](mailto:mattesell372@gmail.com)
 
-The original standalone samples use Python 3.10 or later and the standard library only. Tests use temporary files, symbolic links and local child processes. The [native agent study](agent-security/) has a separate pinned upstream dependency environment and workflow.
+## Benchmark and grader audits
+
+In a [runnable grading study](numerical-validation/README.md), I swapped two reference values. The grader rejected two valid answers and accepted two wrong ones. The pass rate stayed at **2 out of 6**. [Compare the response records](numerical-validation/audit_demo_results.json)
+
+## Other engineering studies
+
+| Question | Evidence |
+| --- | --- |
+| Can an approved proposal change before execution? | [Native agent trial and recovery tests](agent-security/README.md) |
+| What if a process exits after a local write? | [Durable retry](durable-retry/README.md) |
+| What can a caller claim after losing a receipt? | [Replay traces](retry-replay/REPORT.md) |
+| Does the delivered audio match the declared format? | [Audio delivery contract](audio-delivery/SPEC.md) |
+
+## Run the public examples
+
+The standalone Python examples use the standard library and Python 3.10 or later. Run them from the repository root.
 
 ```sh
 python3 -B run_all_checks.py
 ```
 
-The individual guides provide focused commands for each experiment. The durable extension was created on 27 November 2026 and exercises a real SQLite transaction across process exits and concurrent requests.
-
-The [verification record](VERIFICATION.md) gives the current results and the additional fault injection checks, verified with Python 3.12.14 and 3.15.0.
-
-## Provenance
-
-Created for Matteo Orlandin's portfolio with synthetic data. The replay implementation, fixtures, tests and documentation follow the exercise contract. Each example records its own provenance and verification scope. Paid evaluation work is documented separately.
-
-The verification record identifies the exact scenarios, input variants and test methods behind each result. Source is visible for inspection; reuse rights are described in [LICENSE](LICENSE).
+[Verification record](VERIFICATION.md) · [Native agent study environment](agent-security/README.md) · [Usage rights](LICENSE)
