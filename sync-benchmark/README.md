@@ -51,14 +51,16 @@ I made a second incorrect copy by pairing the first edit with the kick drum. I n
 <details>
 <summary><strong>See how each rule graded each report</strong></summary>
 
-The original reports should pass. The copies should fail. Each bold entry is a grading mistake.
+Report A keeps the original timing. Report B moves the picture one frame earlier. Each copy keeps the edit and uses the other report’s list of sounds.
 
-| Report | One edit allowed | Parts checked separately | Explanation checked against edit |
+The originals should pass. The copies should fail. **Bold** marks a grading mistake. The columns follow the three rules above.
+
+| Report | Rule 1 | Rule 2 | Rule 3 |
 | --- | --- | --- | --- |
-| Original A · No move, voice and drop | **Fail** | Pass | Pass |
-| Original B · Earlier, kick drum | Pass | Pass | Pass |
-| Copy A · No move, kick drum | Fail | **Pass** | Fail |
-| Copy B · Earlier, voice and drop | Fail | **Pass** | Fail |
+| A | **Fail** | Pass | Pass |
+| B | Pass | Pass | Pass |
+| Copy A | Fail | **Pass** | Fail |
+| Copy B | Fail | **Pass** | Fail |
 
 The first rule rejected both copies. It also rejected original A. A rejection alone does not tell us whether the software spotted the wrong explanation.
 
@@ -123,6 +125,6 @@ The AI received a table of times for imaginary videos. It never watched footage.
 
 The automated checks covered 11,410 timing comparisons. A separate test tried all 625 ways to choose a position for each of the four videos, with accurate measurements for each choice. Only the two best combinations passed. A program generated those combinations. They do not represent additional AI answers.
 
-[Recorded scores](records/scores.json) · [Report sources](records/conditions.md) · [Reference calculations](reference/README.md) · [Scoring rules](RUBRIC.md) · [Automated checks](https://github.com/Moorlaa/agent-reliability-lab/actions/runs/50872500760)
+[Recorded scores](records/scores.json) · [Report sources](records/conditions.md) · [Reference calculations](reference/README.md) · [Scoring rules](RUBRIC.md) · [Automated checks](https://github.com/Moorlaa/agent-reliability-lab/actions/runs/50876248251)
 
 </details>
