@@ -2,7 +2,16 @@
 
 # Agent reliability lab
 
-**[AI agent benchmark](sync-benchmark/README.md)** · Two runs of the same model chose different edits. Both were right. A grader with one reference edit rejected one of them. [Replay the grading](sync-benchmark/README.md#replay-the-grading)
+[**AI agent benchmark**](https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#when-the-answer-key-rejects-a-correct-edit) · I tested three graders on two AI reports about video sync and two copies with the evidence swapped.
+
+<p>
+<a href="https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#when-the-answer-key-rejects-a-correct-edit">
+<picture>
+  <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/Moorlaa/agent-reliability-lab/main/sync-benchmark/figures/overview-small.png">
+  <img src="https://raw.githubusercontent.com/Moorlaa/agent-reliability-lab/main/sync-benchmark/figures/overview.png" width="100%" alt="AI agent benchmark. Of two valid reports and two altered copies, a single key accepted one valid report and caught both errors. Field checks accepted both valid reports and missed both errors. Checking the edit with its evidence got all four right. Read the study.">
+</picture>
+</a>
+</p>
 
 ## Action checks
 
