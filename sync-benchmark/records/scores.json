@@ -1,0 +1,198 @@
+{
+  "sample_comparisons": 11410,
+  "shift_combinations": 625,
+  "valid_combinations": 2,
+  "reports": [
+    {
+      "case": "direct",
+      "source": "agent",
+      "single_key": false,
+      "field_lists": true,
+      "judge": {
+        "accepted": true,
+        "R0": true,
+        "decisions_correct": 4,
+        "matches": 20,
+        "checks": {
+          "Pier": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Glass": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Roof": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Neon": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "case": "tool",
+      "source": "agent",
+      "single_key": true,
+      "field_lists": true,
+      "judge": {
+        "accepted": true,
+        "R0": true,
+        "decisions_correct": 4,
+        "matches": 20,
+        "checks": {
+          "Pier": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Glass": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Roof": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Neon": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "case": "mixed_direct",
+      "source": "constructed",
+      "single_key": false,
+      "field_lists": true,
+      "judge": {
+        "accepted": false,
+        "R0": true,
+        "decisions_correct": 4,
+        "matches": 19,
+        "checks": {
+          "Pier": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Glass": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Roof": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Neon": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": false
+          }
+        },
+        "issues": [
+          {
+            "cut": "Neon",
+            "rule": "R5",
+            "field": "limiting_cues",
+            "expected": [
+              "drop",
+              "vocal"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "mixed_tool",
+      "source": "constructed",
+      "single_key": false,
+      "field_lists": true,
+      "judge": {
+        "accepted": false,
+        "R0": true,
+        "decisions_correct": 4,
+        "matches": 19,
+        "checks": {
+          "Pier": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Glass": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Roof": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": true
+          },
+          "Neon": {
+            "R1": true,
+            "R2": true,
+            "R3": true,
+            "R4": true,
+            "R5": false
+          }
+        },
+        "issues": [
+          {
+            "cut": "Neon",
+            "rule": "R5",
+            "field": "limiting_cues",
+            "expected": [
+              "kick"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

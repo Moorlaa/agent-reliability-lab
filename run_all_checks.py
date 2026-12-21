@@ -14,6 +14,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 CHECKS = (
+    ("AV sync benchmark replay", "sync-benchmark", ("replay.py",), 0),
+    ("AV sync grader regressions", "sync-benchmark", ("test_judge.py", "-v"), 0),
     ("replay unittest", "retry-replay", ("-m", "unittest", "-v"), 0),
     ("replay fixture report", "retry-replay", ("run_sample.py", "fixtures"), 0),
     ("replay invariant matrix", "", ("checks/test_replay_invariants.py", "-v"), 0),

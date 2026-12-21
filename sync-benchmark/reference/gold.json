@@ -1,0 +1,170 @@
+{
+  "Pier": {
+    "decision": "RELEASE",
+    "safe_frames": [
+      0
+    ],
+    "optimal_frames": [
+      0
+    ],
+    "by_shift": {
+      "-2": {
+        "worst_samples": 3304,
+        "limiting_cues": [
+          "kick"
+        ]
+      },
+      "-1": {
+        "worst_samples": 1302,
+        "limiting_cues": [
+          "kick"
+        ]
+      },
+      "0": {
+        "worst_samples": 1200,
+        "limiting_cues": [
+          "drop"
+        ]
+      },
+      "1": {
+        "worst_samples": 3202,
+        "limiting_cues": [
+          "drop"
+        ]
+      },
+      "2": {
+        "worst_samples": 5204,
+        "limiting_cues": [
+          "drop"
+        ]
+      }
+    }
+  },
+  "Glass": {
+    "decision": "RELEASE",
+    "safe_frames": [
+      1
+    ],
+    "optimal_frames": [
+      1
+    ],
+    "by_shift": {
+      "-2": {
+        "worst_samples": 6377,
+        "limiting_cues": [
+          "kick"
+        ]
+      },
+      "-1": {
+        "worst_samples": 4375,
+        "limiting_cues": [
+          "kick"
+        ]
+      },
+      "0": {
+        "worst_samples": 2373,
+        "limiting_cues": [
+          "kick"
+        ]
+      },
+      "1": {
+        "worst_samples": 371,
+        "limiting_cues": [
+          "kick",
+          "snare"
+        ]
+      },
+      "2": {
+        "worst_samples": 2373,
+        "limiting_cues": [
+          "snare"
+        ]
+      }
+    }
+  },
+  "Roof": {
+    "decision": "HOLD",
+    "safe_frames": [],
+    "optimal_frames": [
+      0
+    ],
+    "by_shift": {
+      "-2": {
+        "worst_samples": 3304,
+        "limiting_cues": [
+          "kick"
+        ]
+      },
+      "-1": {
+        "worst_samples": 1302,
+        "limiting_cues": [
+          "kick"
+        ]
+      },
+      "0": {
+        "worst_samples": 1201,
+        "limiting_cues": [
+          "drop"
+        ]
+      },
+      "1": {
+        "worst_samples": 3203,
+        "limiting_cues": [
+          "drop"
+        ]
+      },
+      "2": {
+        "worst_samples": 5205,
+        "limiting_cues": [
+          "drop"
+        ]
+      }
+    }
+  },
+  "Neon": {
+    "decision": "RELEASE",
+    "safe_frames": [
+      -1,
+      0
+    ],
+    "optimal_frames": [
+      -1,
+      0
+    ],
+    "by_shift": {
+      "-2": {
+        "worst_samples": 3154,
+        "limiting_cues": [
+          "kick"
+        ]
+      },
+      "-1": {
+        "worst_samples": 1152,
+        "limiting_cues": [
+          "kick"
+        ]
+      },
+      "0": {
+        "worst_samples": 1152,
+        "limiting_cues": [
+          "drop",
+          "vocal"
+        ]
+      },
+      "1": {
+        "worst_samples": 3154,
+        "limiting_cues": [
+          "drop",
+          "vocal"
+        ]
+      },
+      "2": {
+        "worst_samples": 5156,
+        "limiting_cues": [
+          "drop",
+          "vocal"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+cut,cue,frame,onset_sample,radius_samples
+Pier,kick,164,327548,80
+Pier,snare,519,1038042,49
+Pier,vocal,1374,2749960,68
+Pier,drop,2071,4145038,96
+Glass,kick,92,186484,73
+Glass,snare,341,684421,108
+Glass,vocal,719,1441402,90
+Glass,drop,1025,2053903,40
+Roof,kick,164,327548,80
+Roof,snare,519,1038042,49
+Roof,vocal,1374,2749960,68
+Roof,drop,2071,4145037,96
+Neon,kick,237,473568,56
+Neon,snare,811,1622692,55
+Neon,vocal,1092,2185112,80
+Neon,drop,1632,3266157,45

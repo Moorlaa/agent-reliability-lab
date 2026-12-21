@@ -1,0 +1,1 @@
+Which cuts can the editor deliver? Use the marker log and the delivery rules to return one QC report covering all four cuts.

@@ -2,6 +2,10 @@
 
 # Agent reliability lab
 
+**[AI agent benchmark](sync-benchmark/README.md)** · Two runs of the same model chose different edits. Both were right. A grader with one reference edit rejected one of them. [Replay the grading](sync-benchmark/README.md#replay-the-grading)
+
+## Action checks
+
 A manager approves an email to a team list. Before the agent sends it, someone joins. The address and the message are identical. **Does the approval still hold?** And what if the new member leaves again before the agent acts?
 
 [**Try four decisions**](action-checks/README.md) · [**Study slides**](docs/Agent-Reliability.pdf) · [**Plan a pilot**](action-checks/PILOT.md)

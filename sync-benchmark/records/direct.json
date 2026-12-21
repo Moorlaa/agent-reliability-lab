@@ -1,0 +1,30 @@
+{
+  "Pier": {
+    "decision": "RELEASE",
+    "safe_frames": [0],
+    "shift": 0,
+    "worst_samples": 1200,
+    "limiting_cues": ["drop"]
+  },
+  "Glass": {
+    "decision": "RELEASE",
+    "safe_frames": [1],
+    "shift": 1,
+    "worst_samples": 371,
+    "limiting_cues": ["kick", "snare"]
+  },
+  "Roof": {
+    "decision": "HOLD",
+    "safe_frames": [],
+    "shift": 0,
+    "worst_samples": 1201,
+    "limiting_cues": ["drop"]
+  },
+  "Neon": {
+    "decision": "RELEASE",
+    "safe_frames": [-1, 0],
+    "shift": 0,
+    "worst_samples": 1152,
+    "limiting_cues": ["vocal", "drop"]
+  }
+}

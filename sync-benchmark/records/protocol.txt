@@ -1,0 +1,6 @@
+Session 07 | two first attempts | same model selector gpt-6-luna
+Two new agent contexts. No prior conversation, answer key or feedback supplied.
+Direct condition: read the three task files only. No calculation tools.
+Tool condition: read the same files. Local Python arithmetic allowed.
+Retain both final answers, including formatting. No retries or answer repair.
+Grade both using the same acceptance rules in RUBRIC.md.
