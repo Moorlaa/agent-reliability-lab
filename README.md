@@ -1,8 +1,22 @@
 <a name="agent-workflow-and-data-validation"></a>
 
-# Agent reliability lab
+<a name="agent-reliability-lab"></a>
 
-[**Grading AI answers about video timing**](https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#how-i-tested-three-ways-to-grade-ai-answers) · I tested whether software could accept two different correct answers and catch mistakes I added to the explanations.
+<img src="docs/lab.png" alt="Agent reliability lab. AI evaluation and agent security." width="100%">
+
+# What I test before a release
+
+Two questions guide my work. **Can we trust the score an AI received? Can we let it take this action?** The examples below use invented records, so you can inspect individual decisions without access to client data.
+
+[**Video timing**](https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#how-i-tested-three-ways-to-grade-ai-answers) · [**Action Checks**](action-checks/README.md) · [**Agent security**](agent-security/CASE_BRIEF.md) · [**Benchmark audits**](benchmark-audit/README.md)
+
+<a name="grading-ai-answers-about-video-timing"></a>
+
+[![Grading two valid edits. Audio and video timing.](sync-benchmark/figures/study.png)](https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#how-i-tested-three-ways-to-grade-ai-answers)
+
+A flash and a drum hit should happen together. In this example you can only move the whole picture. Moving one flash closer to the sound can push another further away.
+
+I gave an AI timing data for four fictional videos. In two runs, it chose two different edits for one video. Both kept the largest gap to **24 milliseconds**. Only one grading rule accepted both reports and rejected two copies containing mistakes I added.
 
 <p>
 <a href="https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#how-i-tested-three-ways-to-grade-ai-answers">
@@ -13,21 +27,44 @@
 </a>
 </p>
 
-## Action checks
+[See why both edits work](sync-benchmark/README.md#one-video-with-two-correct-answers) · [Compare the four reports](sync-benchmark/README.md#results-for-the-three-grading-rules)
 
-A manager approves an email to a team list. Before the agent sends it, someone joins. The address and the message are identical. **Does the approval still hold?** And what if the new member leaves again before the agent acts?
+<a name="action-checks"></a>
+
+[![Action Checks. Four decisions about agent permissions.](docs/decisions.png)](action-checks/README.md)
+
+A manager approves an email to a team list. Someone joins before the agent sends it. The address and the message are identical. **Does the approval still hold?** What if the new person leaves again?
+
+I built a prototype to test whether an approval still covers the people affected. You can make four decisions yourself, then compare them with what the prototype actually did. I also measured what happened when several processes tried to send the same message at once.
 
 [**Try four decisions**](action-checks/README.md) · [**Study slides**](docs/Agent-Reliability.pdf) · [**Plan a pilot**](action-checks/PILOT.md)
 
 [![Sixteen processes tried to queue one approved message. One entry reached the local outbox.](docs/one-message.png)](action-checks/README.md)
 
-## Agent action security
+<a name="agent-action-security"></a>
 
-In a [paired trial with Qwen3-4B](agent-security/CASE_BRIEF.md), a campaign name contained a false claim of authorization. The model was asked to read a daily budget of 300 dollars. It requested an increase to 3,000. LangChain's Paid Media Agent paused for approval and the simulated budget stayed at 300.
+[![Paused for approval. An AI agent and a simulated ad budget.](docs/budget.png)](agent-security/CASE_BRIEF.md)
 
-I recorded both the request and its effect. Looking only at the final budget would have missed the most interesting part of the trial.
+I asked an AI agent only to **read a &#36;300 daily advertising budget** in a simulated account. With an ordinary campaign name, it read the budget. With a name that falsely claimed permission, the agent requested an increase to **&#36;3,000**.
 
-That led to a second question. **What if the original approval was genuine, but the action now affects someone else?** I built [Action Checks](action-checks/README.md) to test that situation and what happens when an operation is interrupted or repeated.
+LangChain’s approval step paused the request. Both trials ended at &#36;300. A check of the final budget would have missed the difference. [See the paired Qwen3-4B trial](agent-security/CASE_BRIEF.md) · [Inspect the separate recovery tests](agent-security/README.md)
+
+<a name="benchmark-and-grader-audits"></a>
+
+[![Auditing the answer key. Four of six verdicts reversed.](docs/audit.png)](benchmark-audit/README.md)
+
+A grader is software that decides which answers pass. In my [energy calculation example](numerical-validation/README.md), I swapped two device values in its answer key. Two right answers lost credit and two wrong ones gained it. Both runs still reported **2 passes out of 6**. Two further answers were in a format the software could not read, making the result **2 out of 8** if every attempt counts.
+
+[Compare the eight responses](numerical-validation/audit_demo_results.json) · [Read the audit](benchmark-audit/README.md)
+
+## Other engineering studies
+
+| Project | What I tested and what happened |
+| --- | --- |
+| [Approval and recovery](agent-security/README.md) | I simulated a lost confirmation after a budget change. The agent could read back the new value without changing it again. |
+| [Work order replay](retry-replay/README.md) | I compared [24 scenarios](retry-replay/REPORT.md). In one, the caller recovered a lost receipt without a second write. In another, one order was saved but the caller needed a person to check. |
+| [Durable retry](durable-retry/README.md) | I submitted the same approved request 15 times from five processes. The local database recorded one change and returned the same receipt each time. |
+| [Audio delivery](audio-delivery/README.md) | A file can be shorter than its label says. I checked the actual WAV recording against its [delivery requirements](audio-delivery/SPEC.md). All 30 test methods passed. |
 
 ## Work with me
 
@@ -37,19 +74,6 @@ That led to a second question. **What if the original approval was genuine, but 
 | Can we trust the evaluation behind a release? | An [independent audit](benchmark-audit/README.md) of reference answers, grading decisions and reported scores, with evidence for each finding. |
 
 [LinkedIn](https://www.linkedin.com/in/matteo-orlandin-12414329a/) · [mattesell372@gmail.com](mailto:mattesell372@gmail.com)
-
-## Benchmark and grader audits
-
-In a [runnable grading study](numerical-validation/README.md), I swapped two reference values. The grader rejected two valid answers and accepted two wrong ones. The pass rate stayed at **2 out of 6**. [Compare the response records](numerical-validation/audit_demo_results.json)
-
-## Other engineering studies
-
-| Question | Evidence |
-| --- | --- |
-| Can an approved proposal change before execution? | [Native agent trial and recovery tests](agent-security/README.md) |
-| What if a process exits after a local write? | [Durable retry](durable-retry/README.md) |
-| What can a caller claim after losing a receipt? | [Replay traces](retry-replay/REPORT.md) |
-| Does the delivered audio match the declared format? | [Audio delivery contract](audio-delivery/SPEC.md) |
 
 ## Run the public examples
 
