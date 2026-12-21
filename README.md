@@ -2,13 +2,13 @@
 
 # Agent reliability lab
 
-[**AI agent benchmark**](https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#when-the-answer-key-rejects-a-correct-edit) · I tested three graders on two AI reports about video sync and two copies with the evidence swapped.
+[**Grading AI answers about video timing**](https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#how-i-tested-three-ways-to-grade-ai-answers) · I tested whether software could accept two different correct answers and catch mistakes I added to the explanations.
 
 <p>
-<a href="https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#when-the-answer-key-rejects-a-correct-edit">
+<a href="https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#how-i-tested-three-ways-to-grade-ai-answers">
 <picture>
   <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/Moorlaa/agent-reliability-lab/main/sync-benchmark/figures/overview-small.png">
-  <img src="https://raw.githubusercontent.com/Moorlaa/agent-reliability-lab/main/sync-benchmark/figures/overview.png" width="100%" alt="AI agent benchmark. Of two valid reports and two altered copies, a single key accepted one valid report and caught both errors. Field checks accepted both valid reports and missed both errors. Checking the edit with its evidence got all four right. Read the study.">
+  <img src="https://raw.githubusercontent.com/Moorlaa/agent-reliability-lab/main/sync-benchmark/figures/overview.png" width="100%" alt="Grading AI answers about video timing. The rule that matched each explanation to its edit accepted both correct reports and rejected both incorrect ones. Read the study.">
 </picture>
 </a>
 </p>

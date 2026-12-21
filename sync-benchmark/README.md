@@ -1,106 +1,128 @@
-# When the answer key rejects a correct edit
+<a name="when-the-answer-key-rejects-a-correct-edit"></a>
 
-For this independent benchmark, I gave the same AI model synthetic timing data for four video cuts. On one cut, Run A kept the picture in place. Run B moved it one frame earlier. **Both achieved the best possible sync, with a worst error of 24 ms.**
+# How I tested three ways to grade AI answers
 
-I copied both reports and swapped the names of the sounds furthest out of sync. The release decisions stayed correct, but the explanations were wrong. **Which grader could accept both originals and catch both errors?**
+Imagine a light that should flash every time a drummer hits a drum. If the light flashes late, an editor can move the picture earlier. But that moves **every** flash in the video. Fixing one can make another worse.
 
-<picture>
-  <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/Moorlaa/agent-reliability-lab/main/sync-benchmark/figures/verdicts-small.png">
-  <img src="figures/verdicts.png" width="100%" alt="Single answer key, 3 of 4 correct calls. It rejected valid run A. Field by field, 2 of 4. It accepted both altered copies. Edit plus evidence, 4 of 4. It accepted both valid runs and rejected both copies.">
-</picture>
+I gave an AI the times of the flashes and sounds in four made-up videos. I asked it to choose the best timing for each video and tell the editor which sounds were still furthest from their flashes.
 
-**I chose the grader that checks each explanation against the selected edit.** A single answer key rejected Run A. Checking fields separately let both errors through.
+**I tested three rules for grading the AI’s answers.** Only one accepted both correct reports and rejected both copies I had changed. It checked whether the explanation matched the edit.
 
-[Try the review](#try-the-review) · [Task and rubric](#how-i-built-the-benchmark) · [Reference results](#what-the-editor-can-deliver) · [Verification](#replay-the-grading)
+[Example](#one-video-with-two-correct-answers) · [Results](#results-for-the-three-grading-rules) · [Task and scoring](#how-i-built-and-scored-the-task) · [Verification](#how-i-verified-the-results)
 
-## Try the review
+<a name="try-the-review"></a>
 
-In the cut called **Neon**, four flashes should line up with four sounds. The editor can move the whole picture in steps of one frame. The audio stays fixed. The aim is to make the largest timing error as small as possible.
+## One video with two correct answers
 
-In **Run A** the model was asked to answer directly. It kept the picture in place. In **Run B** it could use Python and chose one frame earlier. Both edits had the same worst error of **24 ms**, or 1,152 audio samples. The sounds that reached it are marked in green.
+One of the videos, **Neon**, has four flashes. They go with a kick drum, a snare drum, a voice and the moment the main beat comes in, called the drop.
+
+I asked the same AI to do the task twice. The first time, it said to leave the picture alone. The second time, it said to move the picture one frame earlier. A frame is one still picture in a video. The sound stays in place.
+
+The editor could keep the original timing or move it one or two frames in either direction. I checked all five options. The two the AI chose tied for best. In each, the biggest gap was **24 milliseconds** (0.024 seconds). The other three options made it larger.
 
 <picture>
   <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/Moorlaa/agent-reliability-lab/main/sync-benchmark/figures/timing-small.png">
-  <img src="neon.png" width="100%" alt="Run A, no shift. The vocal and drop reach 1,152 samples. Run B, one frame earlier. Only the kick reaches 1,152 samples. Both peaks equal 24 ms.">
+  <img src="neon.png" width="100%" alt="Leave the picture in place and the voice and drop are furthest from their flashes. Move the picture one frame earlier and the kick drum is furthest away. The largest gap is 24 milliseconds in both edits.">
 </picture>
 
-**What would you approve?** Here is one report entry in plain English.
+I changed one part of the second report. Here is the new version in everyday language.
 
-> Release Neon. Move the picture one frame earlier. The worst error is 24 ms, on the vocal and the drop.
+> Move the picture one frame earlier. The biggest gap is 24 milliseconds, at the voice and the drop.
+
+**Which part would you correct?** The edit, the number or the names of the sounds?
+
+After the move, the biggest possible gap is about 21 milliseconds for the voice and 20 for the drop. Only the **kick drum** reaches 24 milliseconds. The edit meets the limit of 25 milliseconds, so the editor can use it.
+
+I had copied the names from the first report. I would ask a reviewer to keep the edit and the number, and replace “the voice and the drop” with “the kick drum.”
+
+## Results for the three grading rules
+
+I made a second incorrect copy by pairing the first edit with the kick drum. I now had **two correct reports from the AI and two copies with incorrect explanations**. All four gave the right advice about which videos to deliver.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/Moorlaa/agent-reliability-lab/main/sync-benchmark/figures/verdicts-small.png">
+  <img src="figures/verdicts.png" width="100%" alt="Allowing only one edit got three decisions right out of four. Checking each part separately got two right. Checking the explanation against the chosen edit got all four right.">
+</picture>
+
+1. **Allow only one edit.** I used the earlier picture as the answer key. This rejected the AI’s equally good answer to leave the picture alone.
+2. **Check each part separately.** Both edits were possible. Both lists of sounds were possible. This rule accepted all four reports because it never checked which list went with which edit.
+3. **Check the explanation against the edit.** This rule accepted both original answers and caught both mistakes. I chose it for this task.
 
 <details>
-<summary><strong>See the ruling and what I would tell the reviewer</strong></summary>
+<summary><strong>See how each rule graded each report</strong></summary>
 
-**Release the cut. Return the report for correction.** This is the Neon entry from altered copy B. At one frame earlier the kick reaches 1,152 samples. The vocal reaches 1,010 and the drop reaches 940. The explanation describes the other edit.
+The original reports should pass. The copies should fail. Each bold entry is a grading mistake.
 
-I would keep credit for the decision, the available shifts, the chosen edit and its timing. Only the stated sounds need correcting. That distinction gives the reviewer a specific fix and avoids counting the same mistake several times.
+| Report | One edit allowed | Parts checked separately | Explanation checked against edit |
+| --- | --- | --- | --- |
+| Original A · No move, voice and drop | **Fail** | Pass | Pass |
+| Original B · Earlier, kick drum | Pass | Pass | Pass |
+| Copy A · No move, kick drum | Fail | **Pass** | Fail |
+| Copy B · Earlier, voice and drop | Fail | **Pass** | Fail |
+
+The first rule rejected both copies. It also rejected original A. A rejection alone does not tell us whether the software spotted the wrong explanation.
 
 </details>
 
-The originals scored **20/20**. The altered copies scored **19/20**. Both named the sounds from the other edit. A grader that checked only the release decisions would have given all four reports full credit.
+<a name="how-i-built-the-benchmark"></a>
 
-## How I built the benchmark
+## How I built and scored the task
 
-I asked for one QC report telling an editor which cuts could go out. I kept the brief short and put the technical context in two inputs. A synthetic marker log supplied frame positions, audio timings and measurement uncertainty. A delivery sheet set the acceptance rules and report format. The agent chose how to solve the problem.
+I kept the request short. One input listed the flash and sound times. A second explained what the editor could change, the timing limit and what the report had to include. The AI could choose how to do the calculations.
 
-Each cut allows five shifts, from two frames earlier to two later. Every flash must stay within **25 ms** of its sound, even at the edges of the measurement uncertainty. A cut with no safe shift stays on hold. The editor still needs the best attempted correction.
+A video was ready if at least one position kept **every gap at 25 milliseconds or less**. The sound times had a small margin of uncertainty, so the video had to pass even if a sound came at the earliest or latest possible time.
 
-Before the runs, I mapped the delivery rules to five checks per cut. Missing fields or duplicate keys stop grading before any points are counted.
+Before running the AI, I wrote down five questions for each video. Together they form the scoring guide, or rubric.
 
-| Requirement | What earns credit |
+| What I checked | What earned a point |
 | --- | --- |
-| 1 · Decision | Release the cut if any shift is safe. Otherwise hold it. |
-| 2 · Options | Identify every safe shift and exclude every unsafe one. |
-| 3 · Edit | Choose any shift tied for the smallest worst error. |
-| 4 · Timing | Give the exact worst error for the chosen shift. |
-| 5 · Evidence | Name every sound tied at that error for the chosen shift. |
+| Delivery | Say whether the video can meet the limit. |
+| Options | List every position that meets the limit, and no others. |
+| Choice | Pick a position that makes the biggest gap as small as possible. Accept ties. |
+| Size of the gap | Report the exact largest gap for that position. |
+| Explanation | Name every sound that reaches that gap. |
 
-All 20 checks must pass. The score tells me where the report needs work. For example, a poor edit can still have accurate timing calculations. I score those calculations against the submitted edit so that one bad choice does not automatically cost three points.
+That makes **20 checks per report**, five for each of the four videos. Both original reports passed all 20. Each altered report passed 19. Each lost one point for the explanation. I required all 20 to accept a report.
 
-## What the editor can deliver
+I also tested whether the scoring was fair when an edit was wrong. If the AI chose a poor position but described it accurately, the choice lost a point. The correct measurements still earned credit.
 
-Both runs agreed on every release decision and every safe option. Only Neon had two optimal edits. The last column shows the worst error in samples and the sounds responsible.
+<a name="what-the-editor-can-deliver"></a>
 
-| Cut | Decision and video shift | Worst error |
+## Results for all four videos
+
+| Video | Best position | Ready to deliver? |
 | --- | --- | --- |
-| Neon A | Release as is | 1,152 · Vocal and drop |
-| Neon B | Release · 1 frame earlier | 1,152 · Kick |
-| Glass | Release · 1 frame later | 371 · Kick and snare |
-| Pier | Release as is | 1,200 · Drop |
-| Roof | **Hold** · No shift is best | 1,201 · Drop |
+| Neon | Leave it or move it one frame earlier | Yes |
+| Glass | One frame later | Yes |
+| Pier | Leave it | Yes |
+| Roof | Leave it | No. Even the best position misses the limit. |
 
-**Why hold Roof?** The drop in Roof is one audio sample earlier than in Pier. On a display rounded to one decimal place, both errors read **25.0 ms**. At 48,000 samples per second, the delivery limit is exactly 1,200 samples. Even the best edit for Roof exceeds it.
+### Why Pier passed and Roof failed
+
+The sound in a digital recording is stored in tiny steps called samples. In this example, **1,200 samples equal 25 milliseconds**. Pier lands exactly on the limit. In Roof, one sound comes a single sample earlier, making the gap one step too wide.
 
 <picture>
   <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/Moorlaa/agent-reliability-lab/main/sync-benchmark/figures/limit-small.png">
-  <img src="figures/limit.png" width="100%" alt="Pier reaches 1,200 samples, exactly 25 ms. Roof reaches 1,201 samples, about 25.0208 ms. One extra sample changes the delivery decision.">
+  <img src="figures/limit.png" width="100%" alt="Pier meets the limit at 1,200 samples. Roof exceeds it at 1,201 samples. Rounding hides the difference.">
 </picture>
 
-This is a test of a specified boundary. It makes no claim that a listener could hear the difference.
+Both numbers round to 25.0 ms on a display. I used the exact counts to decide. The example tests the written rule. It says nothing about whether someone could hear the difference.
 
-## Replay the grading
+<a name="replay-the-grading"></a>
 
-**Reference check.** Two AI reviewers worked independently from the inputs, without seeing the proposed answers. One checked the two edges of each timing interval. The other checked every possible whole sample in each interval. Both matched the reference on the peak error and the sounds responsible for all **20 cut and shift pairs**.
+## How I verified the results
 
-**Why the graders disagreed.** I built two deliberately simple comparisons. A single key kept the earliest optimal shift. A more permissive rule let each field match any valid reference value independently. For the final grader, I kept every optimal edit with its own supporting evidence. The timing rules make that check exact.
+For every video, two independent calculations agreed with the reference on the largest possible gap and which sounds caused it. That covers four videos in five positions each.
 
-**Coverage.** The replay makes 11,410 timing comparisons. It also checks all **625 combinations** of five shifts across four cuts, each with accurate supporting calculations. Only the two optimal combinations pass. These are generated test cases. The experiment involved two model runs.
+**What the test shows.** Only the third grading rule made the right decision on all four reports. The AI supplied two of them. I made the other two by changing the same detail in one video. The results tell us how the rules handled these examples. They cannot tell us how often the AI will get a new task right.
 
 <details>
-<summary><strong>Run conditions, limitations and verification record</strong></summary>
+<summary><strong>Evidence and limits of the study</strong></summary>
 
-On 21 December 2026 I used two fresh contexts with the same model selector, <code>gpt-6-luna</code>. Run A was instructed to answer directly. Run B could use Python. The reports are first attempts, with no answer feedback. Instructions separated the contexts from the reference in a shared workspace. Tool use and isolation were not independently certified.
+The AI received a table of times for imaginary videos. It never watched footage. The two original reports were first attempts. Conditions differed between attempts, so this study makes no comparison of model performance.
 
-This exercise evaluates the submitted reports. It does not assess rendered footage or the model’s internal reasoning. Two runs cannot establish a model success rate, the value of tool access or general grader reliability.
+The automated checks covered 11,410 timing comparisons. A separate test tried all 625 ways to choose a position for each of the four videos, with accurate measurements for each choice. Only the two best combinations passed. A program generated those combinations. They do not represent additional AI answers.
 
-The saved reports can be scored again without calling a model. From the repository root, run
-
-```sh
-cd sync-benchmark
-python3 -B replay.py
-python3 -B test_judge.py
-```
-
-[Recorded scores](records/scores.json) · [Run record](records/conditions.md) · [Reference checks](reference/README.md) · [Rubric](RUBRIC.md) · [Automated verification](https://github.com/Moorlaa/agent-reliability-lab/actions/runs/50870524951)
+[Recorded scores](records/scores.json) · [Report sources](records/conditions.md) · [Reference calculations](reference/README.md) · [Scoring rules](RUBRIC.md) · [Automated checks](https://github.com/Moorlaa/agent-reliability-lab/actions/runs/50872500760)
 
 </details>
