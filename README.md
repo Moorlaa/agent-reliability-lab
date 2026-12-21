@@ -35,7 +35,7 @@ I gave an AI timing data for four fictional videos. In two runs, it chose two di
 
 A manager approves an email to a team list. Someone joins before the agent sends it. The address and the message are identical. **Does the approval still hold?** What if the new person leaves again?
 
-I built a prototype to test whether an approval still covers the people affected. You can make four decisions yourself, then compare them with what the prototype actually did. I also measured what happened when several processes tried to send the same message at once.
+I built a prototype to test whether an approval still covers the people affected. You can make four decisions yourself, then compare them with what the prototype actually did. I also measured what happened when 16 processes tried to queue the same approved email at once. The test used a local outbox. No email was sent.
 
 [**Try four decisions**](action-checks/README.md) · [**Study slides**](docs/Agent-Reliability.pdf) · [**Plan a pilot**](action-checks/PILOT.md)
 
