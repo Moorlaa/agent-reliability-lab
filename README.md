@@ -8,7 +8,13 @@
 
 Two questions guide my work. **Can we trust the score an AI received? Can we let it take this action?** The examples below use invented records, so you can inspect individual decisions without access to client data.
 
-[**Video timing**](https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#how-i-tested-three-ways-to-grade-ai-answers) · [**Action Checks**](action-checks/README.md) · [**Agent security**](agent-security/CASE_BRIEF.md) · [**Benchmark audits**](benchmark-audit/README.md)
+[**Heat transfer**](heat-benchmark/README.md) · [**Video timing**](https://github.com/Moorlaa/agent-reliability-lab/tree/main/sync-benchmark#how-i-tested-three-ways-to-grade-ai-answers) · [**Action Checks**](action-checks/README.md) · [**Agent security**](agent-security/CASE_BRIEF.md) · [**Benchmark audits**](benchmark-audit/README.md)
+
+## [What the right answer missed](heat-benchmark/README.md)
+
+Four AI runs chose the right furnace cycle. Only two cited the drawing in the input table to show which surfaces received heat. I also tested my grader. It missed 23 of 92 altered tables. On the same 92 tables, the revised grader flagged 32 and sent 60 for review.
+
+[**Review two entries yourself**](https://huggingface.co/spaces/moorla/heat-transfer-benchmark) · [Inspect all four results](heat-benchmark/README.md)
 
 <a name="grading-ai-answers-about-video-timing"></a>
 
@@ -73,7 +79,7 @@ A grader is software that decides which answers pass. In my [energy calculation 
 | Can we let an agent perform this action? | A [custom pilot](action-checks/PILOT.md) in your test environment, with a comparison against your current controls and a set of repeatable checks. |
 | Can we trust the evaluation behind a release? | An [independent audit](benchmark-audit/README.md) of reference answers, grading decisions and reported scores, with evidence for each finding. |
 
-[LinkedIn](https://www.linkedin.com/in/matteo-orlandin-12414329a/) · [mattesell372@gmail.com](mailto:mattesell372@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/matteo-orlandin-12414329a/)
 
 ## Run the public examples
 
